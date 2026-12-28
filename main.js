@@ -1,7 +1,7 @@
 /* DURDJAKS — interactions */
 (() => {
   /* Kontaktný e-mail na stránke. Prázdny = zobrazí sa „E-mail čoskoro“. */
-  const CONTACT = "";
+  const CONTACT = "ahoj@durdjaks.com";
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const hasGsap = typeof gsap !== "undefined";
