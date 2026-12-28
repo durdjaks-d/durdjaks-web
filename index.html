@@ -1,290 +1,32 @@
 <!doctype html>
 <html lang="sk">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>DURDJAKS · Kreatívna produkcia</title>
-  <meta name="description" content="DURDJAKS je kreatívna produkcia: film, reklama, videoklipy, fotografia, motion a zvuk. Pre školy: premietanie filmu Leto, keď som všetkých stratil a diskusia s režisérom." />
-  <meta name="theme-color" content="#0a0a0a" />
-  <link rel="canonical" href="https://durdjaks.com/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://durdjaks.com/" />
-  <meta property="og:title" content="DURDJAKS · Kreatívna produkcia" />
-  <meta property="og:description" content="Film, reklama, videoklipy a fotografia. Pre školy premietanie s diskusiou." />
-  <meta property="og:image" content="https://durdjaks.com/assets/img/og.jpg" />
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DURDJAKS</title>
+<meta name="description" content="We make your art.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="DURDJAKS">
+<meta property="og:description" content="We make your art.">
+<meta property="og:url" content="https://durdjaks.com/">
+<link rel="canonical" href="https://durdjaks.com/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="gate.css">
 </head>
-<body class="is-loading">
-  <noscript><style>.loader{display:none}.manifest__text{opacity:1}body.is-loading{overflow:auto}</style></noscript>
-
-  <!-- SVG symbol: the DD monogram, reused everywhere -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <symbol id="dd" viewBox="0 0 152 200">
-        <path class="dd-back" d="M52 0A100 100 0 0 1 52 200Z" />
-        <path class="dd-front" d="M0 0A100 100 0 0 1 0 200Z" />
-      </symbol>
-      <clipPath id="halfdisc" clipPathUnits="objectBoundingBox"><path d="M0 0A1 .5 0 0 1 0 1Z" /></clipPath>
-    </defs>
-  </svg>
-
-  <!-- ===== LOADER ===== -->
-  <div class="loader" aria-hidden="true">
-    <div class="loader__mark">
-      <svg viewBox="0 0 152 200"><path class="l-back" d="M52 0A100 100 0 0 1 52 200Z"/><path class="l-front" d="M0 0A100 100 0 0 1 0 200Z"/></svg>
-    </div>
-    <div class="loader__count"><span>0</span>%</div>
-  </div>
-
-  <!-- ===== CURSOR ===== -->
-  <div class="cursor" aria-hidden="true"><span class="cursor__label" data-i18n="cursor">Pozrieť</span></div>
-
-  <!-- ===== NAV ===== -->
-  <header class="nav">
-    <a href="#top" class="nav__logo" aria-label="DURDJAKS domov">
-      <svg class="dd-icon"><use href="#dd" /></svg>
-      <span class="wordmark wordmark--nav" role="img" aria-label="DURDJAKS"><i></i></span>
-    </a>
-    <nav class="nav__links" aria-label="Hlavná navigácia">
-      <a href="#filmografia"><i>01</i><span data-i18n="nav1">Filmografia</span></a>
-      <a href="#repertoar"><i>02</i><span data-i18n="nav2">Repertoár</span></a>
-      <a href="#skoly"><i>03</i><span data-i18n="navS">Školy</span></a>
-      <a href="#stab"><i>04</i><span data-i18n="nav3">Štáb</span></a>
-      <a href="#klapka"><i>05</i><span data-i18n="nav4">Klapka</span></a>
-    </nav>
-    <div class="nav__right">
-      <button class="lang" aria-label="Prepnúť jazyk"><b data-l="sk">SK</b><b data-l="en">EN</b></button>
-      <a href="#klapka" class="btn btn--small"><span data-i18n="navCta">Napíšte nám</span></a>
-      <button class="burger" aria-label="Menu"><span></span><span></span></button>
-    </div>
-  </header>
-
-  <div class="menu" aria-hidden="true">
-    <a href="#filmografia"><i>01</i><span data-i18n="nav1">Filmografia</span></a>
-    <a href="#repertoar"><i>02</i><span data-i18n="nav2">Repertoár</span></a>
-    <a href="#skoly"><i>03</i><span data-i18n="navS">Školy</span></a>
-      <a href="#stab"><i>04</i><span data-i18n="nav3">Štáb</span></a>
-    <a href="#klapka"><i>05</i><span data-i18n="nav4">Klapka</span></a>
-  </div>
-
-  <main id="top">
-
-    <!-- ===== HERO / ZÁBER ===== -->
-    <section class="hero">
-      <div class="hero__text">
-        <span class="tag"><b class="rec"></b><span data-i18n="heroTag">Kreatívna produkcia · Slovensko</span></span>
-        <h1 class="hero__title" aria-label="We make your art.">
-          <span class="line"><span class="grot">We make</span></span>
-          <span class="line"><span><span class="grot">your </span><span class="ital red">art.</span></span></span>
-        </h1>
-        <p class="hero__lead" data-i18n="heroLead">Robíme filmy, reklamy, videoklipy a fotografie, ktoré nevyzerajú ako obsah. Vyzerajú ako niečo, čo si ľudia zapamätajú.</p>
-        <div class="hero__cta">
-          <a href="#filmografia" class="btn"><span data-i18n="ctaWork">Pozrieť práce</span></a>
-          <a href="#klapka" class="btn btn--ghost"><span data-i18n="navCta">Napíšte nám</span></a>
-        </div>
-      </div>
-
-      <!-- the monogram as two windows onto the work -->
-      <figure class="hero__mark" aria-label="Zábery z filmu TSWILE.FILM">
-        <div class="hm hm--back">
-          <img src="assets/img/still3.jpg" alt="" /><img src="assets/img/still5.jpg" alt="" /><img src="assets/img/still7.jpg" alt="" /><img src="assets/img/still1.jpg" alt="" />
-        </div>
-        <div class="hm hm--front">
-          <img src="assets/img/still2.jpg" alt="" /><img src="assets/img/still4.jpg" alt="" /><img src="assets/img/still6.jpg" alt="" /><img src="assets/img/still3.jpg" alt="" />
-        </div>
-        <figcaption class="hero__cap"><span class="js-cap">SC 04 · TK 01</span><span>TSWILE.FILM</span></figcaption>
-      </figure>
-    </section>
-
-    <!-- ===== MARQUEE ===== -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span>Film</span><b>◖◗</b><span class="ital">Reklama</span><b>◖◗</b><span>Videoklipy</span><b>◖◗</b><span class="ital">Fotografia</span><b>◖◗</b><span>Motion</span><b>◖◗</b><span class="ital">Zvuk</span><b>◖◗</b>
-        <span>Film</span><b>◖◗</b><span class="ital">Reklama</span><b>◖◗</b><span>Videoklipy</span><b>◖◗</b><span class="ital">Fotografia</span><b>◖◗</b><span>Motion</span><b>◖◗</b><span class="ital">Zvuk</span><b>◖◗</b>
-      </div>
-    </div>
-
-    <!-- ===== MANIFEST ===== -->
-    <section class="manifest light">
-      <div class="label"><i>00</i><span data-i18n="manLabel">Manifest</span></div>
-      <p class="manifest__text" data-split data-i18n="manifest">Nerobíme obsah na scrollovanie. Robíme obrazy, pri ktorých sa palec zastaví. Každý projekt začína otázkou, čo má človek cítiť, a až potom riešime kameru, svetlo a strih. Dve vrstvy, jeden obraz: tvoj príbeh a naše remeslo.</p>
-      <div class="manifest__stats">
-        <div><strong data-count="6">0</strong><span data-i18n="stat1">disciplín pod jednou strechou</span></div>
-        <div><strong data-count="1">0</strong><span data-i18n="stat2">tím od scenára po finálny mix</span></div>
-        <div><strong data-count="60">0</strong><span data-i18n="stat3">fps. Lebo plynulosť je detail</span></div>
-      </div>
-    </section>
-
-    <!-- ===== WORK / FILMOGRAFIA ===== -->
-    <section class="work" id="filmografia">
-      <div class="section-head">
-        <div class="label"><i>01</i><span data-i18n="workLabel">Filmografia · Naše práce</span></div>
-        <h2 class="big"><span class="grot" data-i18n="workT1">Vybrané</span> <span class="ital red" data-i18n="workT2">zábery</span></h2>
-        <div class="filters" role="tablist">
-          <button class="is-on" data-f="all" data-i18n="fAll">Všetko</button>
-          <button data-f="film">Film</button>
-          <button data-f="foto" data-i18n="fFoto">Foto</button>
-          <button data-f="motion">Motion</button>
-          <button data-f="brand" data-i18n="fBrand">Reklama & brand</button>
-        </div>
-      </div>
-
-      <!-- featured case: horizontal film strip -->
-      <article class="feature" data-cat="film">
-        <div class="feature__info">
-          <span class="chip">Film · 2026</span>
-          <h3><span class="grot">The Summer When</span> <span class="ital">I Lost Everyone</span></h3>
-          <p data-i18n="featTxt">Leto, keď som všetkých stratil. Celovečerný film o dospievaní, 70 minút. Réžia Dávid Durdjak, kamera Timofei Gumin, strih Dušan Milko. Premietania v Trnave, Bratislave, Modre a Košiciach.</p>
-          <a href="#klapka" class="link" data-i18n="featCta">Chcem podobný projekt →</a>
-        </div>
-        <div class="strip">
-          <div class="strip__track">
-            <figure class="frame"><img src="assets/img/still1.jpg" alt="Záber z filmu: objatie na nádvorí" loading="lazy" /><figcaption>SC 01 · TK 03</figcaption></figure>
-            <figure class="frame"><img src="assets/img/still2.jpg" alt="Záber z filmu: dievča v poli" loading="lazy" /><figcaption>SC 04 · TK 01</figcaption></figure>
-            <figure class="frame"><img src="assets/img/still3.jpg" alt="Záber z filmu: detail tváre" loading="lazy" /><figcaption>SC 07 · TK 02</figcaption></figure>
-            <figure class="frame"><img src="assets/img/still4.jpg" alt="Záber z filmu: na stanici" loading="lazy" /><figcaption>SC 09 · TK 05</figcaption></figure>
-            <figure class="frame"><img src="assets/img/still5.jpg" alt="Záber z filmu: chlapec s bicyklom" loading="lazy" /><figcaption>SC 12 · TK 02</figcaption></figure>
-            <figure class="frame"><img src="assets/img/still7.jpg" alt="Záber z filmu: dvojica v tráve" loading="lazy" /><figcaption>SC 15 · TK 04</figcaption></figure>
-          </div>
-        </div>
-      </article>
-
-      <div class="grid">
-        <a href="#klapka" class="card card--tall" data-cat="foto" data-cursor>
-          <div class="card__img"><img src="assets/img/premiere1.jpg" alt="Fotky z premiéry filmu" loading="lazy" /></div>
-          <div class="card__meta"><span>01</span><h4 data-i18n="c1">Premiéra TSWILE.FILM</h4><em data-i18n="c1t">Eventová fotografia</em></div>
-        </a>
-        <a href="#klapka" class="card" data-cat="film" data-cursor>
-          <div class="card__img"><img src="assets/img/modra.jpg" alt="Premietanie filmu v plnej kinosále v Trnave" loading="lazy" /></div>
-          <div class="card__meta"><span>02</span><h4 data-i18n="c2">Premietania Trnava × Modra</h4><em data-i18n="c2t">Distribúcia & promo</em></div>
-        </a>
-        <a href="#klapka" class="card" data-cat="motion" data-cursor>
-          <div class="card__img"><img src="assets/img/termopyly.jpg" alt="Animovaný edukačný reel" loading="lazy" /></div>
-          <div class="card__meta"><span>03</span><h4 data-i18n="c3">Dejepis v 90 sekundách</h4><em data-i18n="c3t">Motion explainer · reels</em></div>
-        </a>
-        <a href="#klapka" class="card card--wide card--cream" data-cat="brand" data-cursor>
-          <div class="card__img card__img--contain"><img src="assets/img/lng.png" alt="European Cities summer camp logo" loading="lazy" /></div>
-          <div class="card__meta"><span>04</span><h4>European Cities ’26</h4><em data-i18n="c4t">Recap video & identita</em></div>
-        </a>
-        <a href="#klapka" class="card card--red" data-cat="brand" data-cursor>
-          <div class="card__img card__img--contain"><img src="assets/img/oboril.png" alt="Oboril – ilustrácia hasiaceho prístroja" loading="lazy" /></div>
-          <div class="card__meta"><span>05</span><h4>Oboril</h4><em data-i18n="c5t">Logo & vizuál</em></div>
-        </a>
-        <div class="card card--black" data-cat="motion">
-          <div class="card__img card__img--dd"><svg viewBox="0 0 152 200" aria-hidden="true"><use href="#dd" /></svg></div>
-          <div class="card__meta"><span>06</span><h4>DURDJAKS</h4><em data-i18n="c6t">Logo & identita</em></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== SERVICES / REPERTOÁR ===== -->
-    <section class="services light" id="repertoar">
-      <div class="section-head">
-        <div class="label"><i>02</i><span data-i18n="srvLabel">Repertoár · Ponuka</span></div>
-        <h2 class="big"><span class="grot" data-i18n="srvT1">Čo vieme</span> <span class="ital red" data-i18n="srvT2">natočiť</span></h2>
-      </div>
-      <ol class="srv">
-        <li data-img="assets/img/still3.jpg"><i>01</i><h3 data-i18n="s1">Film & krátke filmy</h3><p data-i18n="s1p">Od scenára cez casting a natáčanie po color grading a festivalovú kópiu.</p><b>+</b></li>
-        <li data-img="assets/img/still5.jpg"><i>02</i><h3 data-i18n="s2">Reklama & brand video</h3><p data-i18n="s2p">Spoty, imidžové filmy a kampane, ktoré predávajú bez toho, aby kričali.</p><b>+</b></li>
-        <li data-img="assets/img/still7.jpg"><i>03</i><h3 data-i18n="s3">Videoklipy</h3><p data-i18n="s3p">Koncept, réžia a strih do rytmu. Pre hudbu, ktorá si zaslúži obraz.</p><b>+</b></li>
-        <li data-img="assets/img/premiere2.jpg"><i>04</i><h3 data-i18n="s4">Fotografia</h3><p data-i18n="s4p">Eventy, portréty, kampane a stills z natáčania.</p><b>+</b></li>
-        <li data-img="assets/img/termopyly.jpg"><i>05</i><h3 data-i18n="s5">Motion & reels</h3><p data-i18n="s5p">Logo animácie, explainery a vertikálne videá v 60 fps.</p><b>+</b></li>
-        <li data-img="assets/img/still1.jpg"><i>06</i><h3 data-i18n="s6">Zvuk & postprodukcia</h3><p data-i18n="s6p">Sound design, mix, farby a finálny export pre každú platformu.</p><b>+</b></li>
-      </ol>
-      <div class="srv-float" aria-hidden="true"><img alt="" /></div>
-
-      <div class="process">
-        <div class="process__step"><span>A</span><h4 data-i18n="p1">Brief</h4><p data-i18n="p1p">Počúvame. Čo má divák cítiť a kde to uvidí.</p></div>
-        <div class="process__step"><span>B</span><h4 data-i18n="p2">Scenár</h4><p data-i18n="p2p">Koncept, storyboard, rozpočet. Nič nenatočíme naslepo.</p></div>
-        <div class="process__step"><span>C</span><h4 data-i18n="p3">Natáčanie</h4><p data-i18n="p3p">Štáb, technika, svetlo. Deň, keď sa z papiera stane obraz.</p></div>
-        <div class="process__step"><span>D</span><h4 data-i18n="p4">Strih & finál</h4><p data-i18n="p4p">Strih, farby, zvuk a export pre každú platformu.</p></div>
-      </div>
-    </section>
-
-    <!-- ===== SCHOOLS / ŠKOLY ===== -->
-    <section class="schools" id="skoly">
-      <div class="section-head">
-        <div class="label"><i>03</i><span data-i18n="schLabel">Školy · Premietanie s diskusiou</span></div>
-        <h2 class="big"><span class="grot" data-i18n="schT1">Film, o ktorom sa</span> <span class="ital" data-i18n="schT2">hovorí</span></h2>
-      </div>
-      <div class="schools__body">
-        <figure class="schools__img"><img src="assets/img/still6.jpg" alt="Záber z filmu: štyria priatelia pri stromoch" loading="lazy" /></figure>
-        <div class="schools__txt">
-          <p class="schools__lead" data-i18n="schLead">Vaši študenti si v kine pozrú film Leto, keď som všetkých stratil a potom sa o ňom porozprávajú priamo s režisérom, ktorý je v ich veku. Témou je dospievanie a duševné zdravie.</p>
-          <dl class="facts">
-            <div><dt data-i18n="schF1">Film</dt><dd data-i18n="schF1v">Celovečerný, 70 minút</dd></div>
-            <div><dt data-i18n="schF2">Program</dt><dd data-i18n="schF2v">Premietanie a diskusia, spolu asi 2 hodiny dopoludnia</dd></div>
-            <div><dt data-i18n="schF3">Pre koho</dt><dd data-i18n="schF3v">Stredné školy, hodí sa aj pre 1. až 3. ročník počas maturít</dd></div>
-            <div><dt data-i18n="schF4">Hrajú</dt><dd>Matej Landl, Silvia Soldanová, Jakub Horák, Viktória Holkovičová</dd></div>
-          </dl>
-          <p class="schools__note" data-i18n="schNote">Film videlo už okolo 1 900 divákov a je prihlásený do Národnej filmovej ceny Slnko v sieti.</p>
-          <a href="#klapka" class="btn"><span data-i18n="schCta">Dohodnúť termín pre školu</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== TEAM / ŠTÁB ===== -->
-    <section class="team" id="stab">
-      <div class="section-head">
-        <div class="label"><i>04</i><span data-i18n="teamLabel">Štáb · Náš tím</span></div>
-        <h2 class="big"><span class="grot" data-i18n="teamT1">Ľudia za</span> <span class="ital red" data-i18n="teamT2">kamerou</span></h2>
-      </div>
-      <div class="crew">
-        <article class="member member--lead">
-          <div class="member__photo"><svg><use href="#dd" /></svg></div>
-          <div class="member__txt">
-            <span class="chip" data-i18n="founder">Zakladateľ · Režisér</span>
-            <h3>Dávid <span class="ital">Durdjak</span></h3>
-            <p data-i18n="founderTxt">Režíruje, strihá a drží celý projekt pokope. DURDJAKS založil, aby každý klient dostal film, nie len video.</p>
-          </div>
-        </article>
-        <article class="member"><div class="member__photo member__photo--b"><span>DP</span></div><h4 data-i18n="r1">Kamera & svetlo</h4><p data-i18n="r1p">Director of Photography</p></article>
-        <article class="member"><div class="member__photo member__photo--c"><span>SD</span></div><h4 data-i18n="r2">Zvuk & hudba</h4><p data-i18n="r2p">Sound design · mix</p></article>
-        <article class="member"><div class="member__photo member__photo--d"><span>CG</span></div><h4 data-i18n="r3">Farby & post</h4><p data-i18n="r3p">Colorist · VFX</p></article>
-        <article class="member member--join">
-          <h4 data-i18n="join">Hľadáme ďalších ľudí</h4>
-          <p data-i18n="joinP">Kameramani, strihači, fotografi. Pošli nám portfólio.</p>
-          <a class="link" href="#klapka" data-i18n="joinCta">Pridať sa →</a>
-        </article>
-      </div>
-    </section>
-
-    <!-- ===== CONTACT / KLAPKA ===== -->
-    <section class="contact" id="klapka">
-      <div class="slate">
-        <div class="slate__top" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="slate__body">
-          <div class="label label--dark"><i>05</i><span data-i18n="ctLabel">Klapka · Kontakt</span></div>
-          <h2 class="contact__title"><span class="grot" data-i18n="ct1">Poďme spraviť</span><br /><span class="ital" data-i18n="ct2">tvoju scénu.</span></h2>
-          <div class="slate__grid">
-            <div><small data-i18n="ctProd">Produkcia</small><b>DURDJAKS</b></div>
-            <div><small data-i18n="ctScene">Scéna</small><b data-i18n="ctSceneV">Tvoj projekt</b></div>
-            <div><small>Take</small><b>01</b></div>
-            <div><small data-i18n="ctDate">Dátum</small><b class="js-date">—</b></div>
-          </div>
-          <div class="contact__row">
-            <a class="mail js-mail" data-i18n="mailSoon">E-mail čoskoro</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="footer__top">
-      <p class="ital" data-i18n="footQ">We make your art.</p>
-      <a href="#top" class="link" data-i18n="toTop">Späť hore ↑</a>
-    </div>
-    <div class="footer__mark"><svg class="dd-icon"><use href="#dd" /></svg><span class="wordmark wordmark--huge" role="img" aria-label="DURDJAKS"><i></i></span></div>
-    <div class="footer__bottom"><span>© 2026 DURDJAKS</span><span data-i18n="footMade">Vyrobené na Slovensku</span><span class="js-time">—</span></div>
-  </footer>
-
-  <script src="vendor/gsap.min.js"></script>
-  <script src="vendor/ScrollTrigger.min.js"></script>
-  <script src="vendor/lenis.min.js"></script>
-  <script src="main.js"></script>
-
+<body>
+<div class="fog" aria-hidden="true"><i></i><i></i><i></i></div>
+<main>
+  <h1 aria-label="We make your art."><span aria-hidden="true">We make</span> <span class="slot" aria-hidden="true"><span class="word">your</span></span> <span aria-hidden="true">art.</span></h1>
+</main>
+<footer>
+  <button id="open" type="button" aria-expanded="false" aria-controls="form">login</button>
+  <form id="form" hidden>
+    <label><span>login</span><input id="user" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+    <label><span>heslo</span><input id="pass" name="password" type="password" autocomplete="current-password" required></label>
+    <button id="go" type="submit">vstúpiť</button>
+    <p id="msg" role="status"></p>
+  </form>
+</footer>
+<script src="gate.js"></script>
 </body>
 </html>
