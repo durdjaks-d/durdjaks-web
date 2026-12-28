@@ -12,7 +12,7 @@
   /* ---------------- i18n ---------------- */
   const EN = {
     cursor: "View", nav1: "Reel", nav2: "Repertoire", navS: "Schools", nav3: "Crew", nav4: "Slate", navCta: "Get in touch",
-    ctaWork: "See the work",
+    ctaWork: "See the work", filmT: "The Summer When I Lost Everyone",
     heroLead: "We make films, commercials, music videos and photographs that don’t look like content. They look like something people remember.",
     
     manifest: "We don’t make content to scroll past. We make images that stop the thumb. Every project starts with what a person should feel, and only then do we talk camera, light and cut. Two layers, one image: your story and our craft.",
@@ -94,7 +94,16 @@
     setTimeout(() => bImgs.forEach((im, i) => im.classList.toggle("is-on", i === hi)), 350);
   };
   showHero();
-  setInterval(() => { hi = (hi + 1) % fImgs.length; showHero(); }, 4200);
+  const discs = $$(".hm__in");
+  setInterval(() => {
+    if (discs.some((d) => d.matches(".is-open, :hover, :focus-visible"))) return; // hold the frame while its caption is read
+    hi = (hi + 1) % fImgs.length; showHero();
+  }, 4200);
+  /* no mouse: a tap opens the caption, a second tap or a tap elsewhere closes it */
+  if (!finePointer) addEventListener("click", (e) => {
+    const hit = e.target.closest(".hm__in");
+    discs.forEach((d) => d.classList.toggle("is-open", d === hit && !d.classList.contains("is-open")));
+  });
 
   /* ---------------- cursor ---------------- */
   const cursor = $(".cursor");
