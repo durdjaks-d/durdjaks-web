@@ -12,17 +12,17 @@
   /* ---------------- i18n ---------------- */
   const EN = {
     cursor: "View", nav1: "Reel", nav2: "Repertoire", navS: "Schools", nav3: "Crew", nav4: "Slate", navCta: "Get in touch",
-    heroTag: "Creative production · Slovakia", ctaWork: "See the work",
+    ctaWork: "See the work",
     heroLead: "We make films, commercials, music videos and photographs that don’t look like content. They look like something people remember.",
-    manLabel: "Manifesto",
+    
     manifest: "We don’t make content to scroll past. We make images that stop the thumb. Every project starts with what a person should feel, and only then do we talk camera, light and cut. Two layers, one image: your story and our craft.",
     stat1: "disciplines under one roof", stat2: "team from script to final mix", stat3: "fps. Because smoothness is a detail",
-    workLabel: "Reel · Our work", workT1: "Selected", workT2: "frames", fAll: "All", fFoto: "Photo", fBrand: "Ads & brand",
-    featTxt: "A 70-minute coming-of-age feature. Directed by Dávid Durdjak, camera Timofei Gumin, edited by Dušan Milko. Screenings in Trnava, Bratislava, Modra and Košice.",
+    workT1: "Selected", workT2: "frames", fAll: "All", fFoto: "Photo", fBrand: "Ads & brand",
+    featTxt: "A 70-minute coming-of-age feature. Written and directed by Dávid Tibor Durdjak, camera Timofei Gumin, edited by Dušan Milko. Screenings in Trnava, Bratislava, Modra and Košice.",
     featCta: "I want a project like this →",
     c1: "TSWILE.FILM premiere", c1t: "Event photography", c2: "Screenings Trnava × Modra", c2t: "Distribution & promo",
-    c3: "History in 90 seconds", c3t: "Motion explainer · reels", c4t: "Recap video & identity", c5t: "Logo & visuals", c6t: "Logo & identity",
-    srvLabel: "Repertoire · Services", srvT1: "What we", srvT2: "shoot",
+    c3: "History in 90 seconds", c3t: "Motion explainer and reels", c4t: "Recap video & identity", c5t: "Logo & visuals", c6t: "Logo & identity",
+    srvT1: "What we", srvT2: "shoot",
     s1: "Film & short films", s1p: "From script, casting and the shoot to colour grading and the festival print.",
     s2: "Commercials & brand film", s2p: "Spots, brand films and campaigns that sell without shouting.",
     s3: "Music videos", s3p: "Concept, direction and an edit on the beat. For music that deserves a picture.",
@@ -33,12 +33,12 @@
     p2: "Script", p2p: "Concept, storyboard, budget. Nothing gets shot blind.",
     p3: "Shoot", p3p: "Crew, kit, light. The day paper turns into picture.",
     p4: "Edit & final", p4p: "Cut, colour, sound and delivery for every platform.",
-    teamLabel: "Crew · Our team", teamT1: "People behind", teamT2: "the camera",
-    founder: "Founder · Director", founderTxt: "Directs, edits and holds every project together. He started DURDJAKS so every client gets a film, not just a video.",
-    r1: "Camera & light", r1p: "Director of Photography", r2: "Sound & music", r2p: "Sound design · mix", r3: "Colour & post", r3p: "Colourist · VFX",
+    teamT1: "People behind", teamT2: "the camera",
+    founder: "director & screenwriter of The Summer When I Lost Everyone", 
+    r1: "Camera & light", r1p: "Director of Photography", r2: "Sound & music", r2p: "Sound design and mix", r3: "Colour & post", r3p: "Colourist and VFX",
     join: "We’re looking for people", joinP: "Camera operators, editors, photographers. Send us your portfolio.", joinCta: "Join us →",
-    ctLabel: "Slate · Contact", ct1: "Let’s shoot", ct2: "your scene.", ctProd: "Production", ctScene: "Scene", ctSceneV: "Your project", ctDate: "Date",
-    schLabel: "Schools · Screening and discussion", schT1: "A film worth", schT2: "talking about",
+    ct1: "Let’s shoot", ct2: "your scene.", 
+    schT1: "A film worth", schT2: "talking about",
     schLead: "Your students watch The Summer When I Lost Everyone in a cinema, then talk about it with the director, who is their age. The theme is growing up and mental health.",
     schF1: "Film", schF1v: "Feature, 70 minutes", schF2: "Programme", schF2v: "Screening and discussion, about 2 hours in the morning",
     schF3: "For", schF3v: "Secondary schools, also a good fit for years 1 to 3 during final exams", schF4: "Cast",
@@ -63,7 +63,6 @@
     $$(".lang b").forEach((b) => b.classList.toggle("is-on", b.dataset.l === l));
     try { localStorage.setItem("dj-lang", l); } catch (e) {}
     splitManifest();
-    setDate();
     if (hasGsap && window.ScrollTrigger) ScrollTrigger.refresh();
   }
   $(".lang").addEventListener("click", () => setLang(lang === "sk" ? "en" : "sk"));
@@ -86,26 +85,12 @@
     });
   }
 
-  /* ---------------- date / time ---------------- */
-  function setDate() {
-    const d = new Date();
-    const el = $(".js-date");
-    if (el) el.textContent = d.toLocaleDateString(lang === "en" ? "en-GB" : "sk-SK", { day: "2-digit", month: "2-digit", year: "numeric" });
-  }
-  function tick() {
-    const el = $(".js-time");
-    if (el) el.textContent = "Bratislava " + new Date().toLocaleTimeString("sk-SK", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Bratislava" });
-  }
-  tick(); setInterval(tick, 30000);
-
   /* ---------------- hero monogram: two windows, the back one trails the front ---------------- */
   const fImgs = $$(".hm--front img"), bImgs = $$(".hm--back img");
-  const caps = ["SC 04 · TK 01", "SC 09 · TK 05", "SC 13 · TK 02", "SC 07 · TK 02"];
   let hi = 0;
   const showHero = () => {
     fImgs.forEach((im, i) => im.classList.toggle("is-on", i === hi));
     setTimeout(() => bImgs.forEach((im, i) => im.classList.toggle("is-on", i === hi)), 350);
-    const c = $(".js-cap"); if (c) c.textContent = caps[hi];
   };
   showHero();
   setInterval(() => { hi = (hi + 1) % fImgs.length; showHero(); }, 4200);
@@ -188,7 +173,7 @@
       .from(".hero__title .line > span", { yPercent: 110, duration: 1.2, ease: "expo.out", stagger: 0.09 }, "-=0.45")
       .from(".hm--front", { xPercent: -12, opacity: 0, duration: 1.3, ease: "expo.out" }, "-=1.1")
       .from(".hm--back", { xPercent: -52, opacity: 0, duration: 1.4, ease: "expo.out" }, "-=1.0")
-      .from([".hero .tag", ".hero__lead", ".hero__cta", ".hero__cap", ".nav"], { opacity: 0, y: 20, duration: 0.9, ease: "expo.out", stagger: 0.08 }, "-=1")
+      .from([".hero__lead", ".hero__cta", ".nav"], { opacity: 0, y: 20, duration: 0.9, ease: "expo.out", stagger: 0.08 }, "-=1")
       .add(() => $(".loader").remove());
 
     // section titles rise
@@ -223,7 +208,7 @@
       },
     });
     // clapperboard: the top stick claps shut when the contact section arrives
-    gsap.fromTo(".slate__top", { rotation: -14 }, { rotation: 0, duration: 0.5, ease: "power4.in", scrollTrigger: { trigger: ".slate", start: "top 70%" } });
+    gsap.fromTo(".clap__top", { rotation: -7 }, { rotation: 0, duration: 0.45, ease: "power4.in", scrollTrigger: { trigger: ".slate", start: "top 62%" } });
     // footer wordmark grows in
     gsap.from(".footer__mark", { yPercent: 30, opacity: 0, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: ".footer", start: "top 90%" } });
   }
