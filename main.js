@@ -44,7 +44,7 @@
     schF3: "For", schF3v: "Secondary schools, also a good fit for years 1 to 3 during final exams", schF4: "Cast",
     schNote: "Around 1,900 people have seen the film, and it is entered for the Slovak national film award Slnko v sieti.",
     schCta: "Book a date for your school", mailSoon: "E-mail coming soon",
-    footQ: "We make your art.", toTop: "Back to top ↑", footMade: "Made in Slovakia",
+    toTop: "Back to top ↑", footMade: "Made in Slovakia",
   };
   const SK = {};
   $$("[data-i18n]").forEach((el) => (SK[el.dataset.i18n] = el.innerHTML));
@@ -232,8 +232,28 @@
     });
     // clapperboard: the top stick claps shut when the contact section arrives
     gsap.fromTo(".clap__top", { rotation: -7 }, { rotation: 0, duration: 0.45, ease: "power4.in", scrollTrigger: { trigger: ".slate", start: "top 62%" } });
-    // footer wordmark grows in
-    gsap.from(".footer__mark", { yPercent: 30, opacity: 0, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: ".footer", start: "top 90%" } });
+    // footer: the name rises from behind the bar
+    gsap.fromTo(".wordmark--huge", { yPercent: 125 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".footer__mark", start: "top 96%", end: "bottom 94%", scrub: 0.5 } });
+  }
+
+  /* ---------------- footer: We make ... art. ---------------- */
+  $(".js-year").textContent = `© ${Math.max(2027, new Date().getFullYear())} DURDJAKS`;
+  if (!reduce && window.IntersectionObserver) {
+    const words = ["your", "different", "audiovisual", "honest", "moving", "fearless", "human", "cinematic", "loud", "timeless"];
+    const slot = $(".say__slot");
+    let n = 0, timer = 0;
+    const next = () => {
+      n = (n + 1) % words.length;
+      const old = slot.lastElementChild, w = document.createElement("span");
+      w.className = "say__word above"; w.textContent = words[n];
+      slot.append(w); w.offsetWidth;
+      w.classList.remove("above"); old.classList.add("below");
+      setTimeout(() => old.remove(), 1100);
+    };
+    new IntersectionObserver(([e]) => {
+      clearInterval(timer);
+      if (e.isIntersecting) timer = setInterval(next, 2600);
+    }).observe(slot);
   }
 
   if (document.readyState === "complete") intro();
