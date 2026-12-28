@@ -146,9 +146,9 @@ body.menu-open .burger span:last-child { transform: translateY(-3.5px) rotate(-4
 .menu {
   position: fixed; inset: 0; z-index: 45; background: var(--red); color: var(--ink);
   display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: var(--pad);
-  clip-path: circle(0% at calc(100% - 36px) 36px); transition: clip-path .8s var(--ease);
+  clip-path: circle(0% at calc(100% - 36px) 36px); transition: clip-path .8s var(--ease), visibility 0s .8s; visibility: hidden;
 }
-body.menu-open .menu { clip-path: circle(150% at calc(100% - 36px) 36px); }
+body.menu-open .menu { visibility: visible; transition-delay: 0s; clip-path: circle(150% at calc(100% - 36px) 36px); }
 .menu a { font-family: var(--ital); font-style: italic; font-size: clamp(48px, 13vw, 96px); line-height: 1.05; display: flex; gap: 14px; align-items: baseline; }
 .menu i { font-family: var(--grot); font-style: normal; font-size: 14px; }
 
