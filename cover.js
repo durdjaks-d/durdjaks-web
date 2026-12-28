@@ -8,6 +8,8 @@
   let word = slot.firstElementChild, n = 0;
 
   behind.forEach((e) => (e.inert = true));
+  const bar = document.querySelector('meta[name="theme-color"]'), barLight = bar.content;
+  bar.content = "#3a3a3a";
   root.style.overflow = "hidden";
   if (window.lenis) lenis.stop();
   scrollTo(0, 0);
@@ -29,6 +31,7 @@
     clearInterval(timer);
     behind.forEach((e) => (e.inert = false));
     root.style.overflow = "";
+    bar.content = barLight;
     if (window.lenis) lenis.start();
     cover.classList.add("is-off");
     try { sessionStorage.setItem("dj-cover", "off"); } catch (e) {}

@@ -64,6 +64,7 @@
     try { localStorage.setItem("dj-lang", l); } catch (e) {}
     splitManifest();
     if (hasGsap && window.ScrollTrigger) ScrollTrigger.refresh();
+    dispatchEvent(new Event("resize"));
   }
   $(".lang").addEventListener("click", () => setLang(lang === "sk" ? "en" : "sk"));
 
@@ -153,10 +154,32 @@
     nav.classList.toggle("is-scrolled", y > 40);
     nav.classList.toggle("is-hidden", y > 500 && y > lastY && !document.body.classList.contains("menu-open"));
     lastY = y;
+    lightNav();
   }, { passive: true });
+
+  /* the D-shaped pill marks the section you are in, and follows the pointer */
+  const links = $$(".nav__links a"), pill = $(".nav__pill");
+  let hovered = null;
+  function lightNav() {
+    const mid = innerHeight * 0.45;
+    const here = links.filter((a) => { const r = $(a.getAttribute("href")).getBoundingClientRect(); return r.top <= mid && r.bottom > mid; })[0];
+    const on = hovered || here;
+    links.forEach((a) => {
+      a.classList.toggle("is-lit", a === on);
+      if (a === here) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+    pill.style.opacity = on ? 1 : 0;
+    if (on) { pill.style.width = on.offsetWidth + "px"; pill.style.transform = `translateX(${on.offsetLeft}px)`; }
+  }
+  links.forEach((a) => {
+    a.addEventListener("mouseenter", () => { hovered = a; lightNav(); });
+    a.addEventListener("mouseleave", () => { hovered = null; lightNav(); });
+  });
+  addEventListener("resize", lightNav);
 
   /* ---------------- GSAP choreography ---------------- */
   setLang(lang);
+  lightNav();
 
   function intro() {
     document.body.classList.remove("is-loading");
@@ -173,7 +196,7 @@
       .from(".hero__title .line > span", { yPercent: 110, duration: 1.2, ease: "expo.out", stagger: 0.09 }, "-=0.45")
       .from(".hm--front", { xPercent: -12, opacity: 0, duration: 1.3, ease: "expo.out" }, "-=1.1")
       .from(".hm--back", { xPercent: -52, opacity: 0, duration: 1.4, ease: "expo.out" }, "-=1.0")
-      .from([".hero__lead", ".hero__cta", ".nav"], { opacity: 0, y: 20, duration: 0.9, ease: "expo.out", stagger: 0.08 }, "-=1")
+      .from([".hero__lead", ".hero__cta", ".nav"], { opacity: 0, y: 20, duration: 0.9, ease: "expo.out", stagger: 0.08, clearProps: "transform,opacity" }, "-=1")
       .add(() => $(".loader").remove());
 
     // section titles rise
