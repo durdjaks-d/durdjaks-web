@@ -51,13 +51,10 @@
   <main id="top">
 
     <section class="film on-dark">
-      <picture><source media="(max-aspect-ratio: 4/5)" srcset="../assets/img/still7.jpg" /><img class="film__bg" src="../assets/img/skoly/hero.jpg" alt="" /></picture>
-      <div class="film__top">
-        <h1 class="film__title"><span class="grot" data-i18n="fT1">Leto, keď som</span> <span class="ital" data-i18n="fT2">všetkých stratil</span></h1>
-        <button class="trailer js-trailer" type="button" data-yt="KVr1DPbGLyg"><span class="trailer__p"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 8a13 12 0 0 1 0 24Z"/></svg></span><span data-i18n="trailer">Pozrieť trailer</span></button>
-      </div>
-      <svg class="film__dd" viewBox="0 0 152 200" aria-hidden="true"><path d="M52 0A100 100 0 0 1 52 200Z" fill="#8f8f8f"/><path d="M0 0A100 100 0 0 1 0 200Z" fill="#fff"/></svg>
-      <div class="film__cut"><p data-i18n="fSub">Celovečerný film od mladých pre mladých</p></div>
+      <h1 class="film__logo"><img class="lg-sk" src="../assets/img/skoly/logo-sk.svg" width="648" height="302" alt="Leto, keď som všetkých stratil" /><img class="lg-en" src="../assets/img/skoly/logo-en.png" width="1225" height="547" alt="The Summer When I Lost Everyone" /></h1>
+      <div class="film__v js-vid"><video preload="auto" muted loop playsinline></video><button class="play" type="button" aria-label="Trailer"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 8a13 12 0 0 1 0 24Z"/></svg></button><button class="snd" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/><path class="snd__w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="snd__on" data-i18n="sOn">Zapnúť zvuk</span><span class="snd__off" data-i18n="sOff">Vypnúť zvuk</span></button></div>
+      <script>(function(){var v=document.querySelector(".film__v video"),n=matchMedia("(max-aspect-ratio: 1/1)").matches?"trailer-m":"trailer";v.poster="../assets/video/"+n+".jpg";v.src="../assets/video/"+n+".mp4"})()</script>
+      <p class="film__sub" data-i18n="fSub">Celovečerný film od mladých pre mladých</p>
     </section>
 
     <section class="pitch">
@@ -69,18 +66,24 @@
       </div>
     </section>
 
-    <section class="story">
-      <div class="story__txt rise">
+    <section class="story on-dark">
+      <div class="scene scene--1"><img src="../assets/img/still5.jpg" alt="" /><div class="scene__t rise">
         <h2 class="big big--s" data-i18n="stT">Príbeh</h2>
-        <p data-i18n="st1">Sedemnásťročný Lucas prichádza po trinástich rokoch na vidiek za otcom, s ktorým sa nestýka. Čaká ho leto, v ktorom sa zoznámi s Charlotte, s opatrovateľkou Lenkou aj s otázkami, na ktoré mu doteraz nikto neodpovedal.</p>
+        <p data-i18n="st1">Sedemnásťročný Lucas prichádza po trinástich rokoch na vidiek za otcom, s&nbsp;ktorým sa nestýka.</p>
+      </div></div>
+      <div class="scene scene--2"><img src="../assets/img/still6.jpg" alt="" loading="lazy" /><div class="scene__t rise">
+        <p data-i18n="st1b">Čaká ho leto, v&nbsp;ktorom sa zoznámi s&nbsp;Charlotte, s&nbsp;opatrovateľkou Lenkou aj s&nbsp;otázkami, na ktoré mu doteraz nikto neodpovedal.</p>
+      </div></div>
+      <div class="scene scene--3"><img src="../assets/img/still1.jpg" alt="" loading="lazy" /><div class="scene__t rise">
         <p data-i18n="st2">Film o strate, dospievaní a vzťahoch rodičov a detí. Bez poučovania a jazykom, ktorým mladí naozaj hovoria.</p>
+      </div></div>
+      <div class="scene scene--4"><img src="../assets/img/still7.jpg" alt="" loading="lazy" /><div class="scene__t rise">
         <dl class="facts">
           <div><dt data-i18n="schF1">Film</dt><dd data-i18n="fv1">Celovečerný, 73 minút, od 12 rokov</dd></div>
           <div><dt data-i18n="schF2">Program</dt><dd data-i18n="schF2v">Premietanie a diskusia, spolu asi 2 hodiny dopoludnia</dd></div>
           <div><dt data-i18n="schF3">Pre koho</dt><dd data-i18n="schF3v">Stredné školy, hodí sa aj pre 1. až 3. ročník počas maturít</dd></div>
         </dl>
-      </div>
-      <figure class="story__img"><img src="../assets/img/still1.jpg" alt="Záber z filmu: objatie na nádvorí" loading="lazy" /></figure>
+      </div></div>
     </section>
 
     <section class="glide on-dark">
@@ -101,15 +104,15 @@
       <div class="section-head"><h2 class="big big--s"><span class="grot" data-i18n="vo1">Toto o našom filme povedali</span> <span class="ital tone" data-i18n="vo2">žiaci aj učitelia</span></h2></div>
       <div class="voices__row">
         <figure class="voice rise">
-          <div class="voice__v"><video src="../assets/video/hasan.mp4" poster="../assets/video/hasan.jpg" preload="none" playsinline></video><button class="play" type="button" aria-label="Prehrať video: Ľuboš Hašan"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 8a13 12 0 0 1 0 24Z"/></svg></button></div>
+          <div class="voice__v js-vid"><video src="../assets/video/hasan.mp4" poster="../assets/video/hasan.jpg" preload="none" muted loop playsinline></video><button class="play" type="button" aria-label="Video: Ľuboš Hašan"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 8a13 12 0 0 1 0 24Z"/></svg></button><button class="snd" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/><path class="snd__w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="snd__on" data-i18n="sOn">Zapnúť zvuk</span><span class="snd__off" data-i18n="sOff">Vypnúť zvuk</span></button></div>
           <figcaption><q class="ital" data-i18n="v1q">Bolo to hodnotné a hodnotové.</q><b>Ľuboš Hašan</b><span data-i18n="v1r">riaditeľ Arcibiskupského gymnázia a Strednej pedagogickej školy v Trnave</span></figcaption>
         </figure>
         <figure class="voice rise">
-          <div class="voice__v"><video src="../assets/video/sivak.mp4" poster="../assets/video/sivak.jpg" preload="none" playsinline></video><button class="play" type="button" aria-label="Prehrať video: Michal Sivák"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 8a13 12 0 0 1 0 24Z"/></svg></button></div>
+          <div class="voice__v js-vid"><video src="../assets/video/sivak.mp4" poster="../assets/video/sivak.jpg" preload="none" muted loop playsinline></video><button class="play" type="button" aria-label="Video: Michal Sivák"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 8a13 12 0 0 1 0 24Z"/></svg></button><button class="snd" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/><path class="snd__w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="snd__on" data-i18n="sOn">Zapnúť zvuk</span><span class="snd__off" data-i18n="sOff">Vypnúť zvuk</span></button></div>
           <figcaption><q class="ital" data-i18n="v2q">Film mal veľmi veľa emócií.</q><b>Michal Sivák</b><span data-i18n="v2r">učiteľ slovenčiny, Skyro Bratislava</span></figcaption>
         </figure>
         <figure class="voice rise">
-          <div class="voice__v"><video src="../assets/video/studentky.mp4" poster="../assets/video/studentky.jpg" preload="none" playsinline></video><button class="play" type="button" aria-label="Prehrať video: Natália a Barbora"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 8a13 12 0 0 1 0 24Z"/></svg></button></div>
+          <div class="voice__v js-vid"><video src="../assets/video/studentky.mp4" poster="../assets/video/studentky.jpg" preload="none" muted loop playsinline></video><button class="play" type="button" aria-label="Video: Natália a Barbora"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 8a13 12 0 0 1 0 24Z"/></svg></button><button class="snd" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/><path class="snd__w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="snd__on" data-i18n="sOn">Zapnúť zvuk</span><span class="snd__off" data-i18n="sOff">Vypnúť zvuk</span></button></div>
           <figcaption><q class="ital" data-i18n="v3q">Nádherne natočený bol, dialógy boli tiež krásne.</q><b>Natália a Barbora</b><span data-i18n="v3r">študentky pedagogickej školy bl. Laury</span></figcaption>
         </figure>
       </div>
@@ -137,7 +140,7 @@
       </div>
       <div class="guest">
         <figure class="voice guest__v rise">
-          <div class="voice__v"><video src="../assets/video/caputova.mp4" poster="../assets/video/caputova.jpg" preload="none" playsinline></video><button class="play" type="button" aria-label="Prehrať video: Zuzana Čaputová"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 8a13 12 0 0 1 0 24Z"/></svg></button></div>
+          <div class="voice__v js-vid"><video src="../assets/video/caputova.mp4" poster="../assets/video/caputova.jpg" preload="none" muted loop playsinline></video><button class="play" type="button" aria-label="Video: Zuzana Čaputová"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 8a13 12 0 0 1 0 24Z"/></svg></button><button class="snd" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/><path class="snd__w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="snd__on" data-i18n="sOn">Zapnúť zvuk</span><span class="snd__off" data-i18n="sOff">Vypnúť zvuk</span></button></div>
         </figure>
         <div class="guest__txt rise">
           <p data-i18n="gu1">Na modranské premietanie prišla aj bývalá hlava štátu.</p>
@@ -170,12 +173,6 @@
       </div>
     </section>
 
-    <dialog class="tv" aria-label="Trailer">
-      <button class="tv__x" type="button" aria-label="Zavrieť">✕</button>
-      <div class="tv__in"></div>
-      <a class="link" href="https://www.youtube.com/watch?v=KVr1DPbGLyg" target="_blank" rel="noopener" data-i18n="onYt">Otvoriť na YouTube</a>
-    </dialog>
-
   </main>
 
   <footer class="footer">
@@ -188,7 +185,7 @@
     </div>
   </footer>
 
-  <script>window.DJ_EN = {"fT1": "The Summer When", "fT2": "I Lost Everyone", "trailer": "Watch the trailer", "fSub": "A feature film by the young, for the young", "pit1": "Dávid Tibor Durdjak is only 16 and has made a feature film. After sold-out screenings he now distributes it himself and brings it to students during the school day.", "pa": "Subjects that are hard to open in class", "pap": "Loss, growing up, parents and mental health. Students first live through them in the cinema with a hero their own age, and only then talk about them.", "pb": "A discussion with someone who gets them", "pbp": "After the film the director comes on stage, a peer of your students. They can ask anything, from the story to how you make a film at their age.", "pc": "One morning, very little work for you", "pcp": "Film and discussion take about two hours together and fit into the school programme. We prepare the cinema and the schedule with you.", "stT": "The story", "st1": "After thirteen years, seventeen-year-old Lucas comes to the countryside to see the father he has no contact with. A summer lies ahead in which he meets Charlotte, the carer Lenka, and questions nobody has answered for him yet.", "st2": "A film about loss, growing up, and parents and children. No lecturing, in the language young people really speak.", "fv1": "Feature, 73 minutes, ages 12 and up", "gl1": "This is what", "gl2": "the screenings look like", "glp": "320 students, Kino Hviezda in Trnava, 4 November 2026. Photos: Jaromír Marek", "vo1": "What students and teachers", "vo2": "said about our film", "v1r": "headteacher, Archbishop’s Grammar School and Secondary Pedagogical School in Trnava", "v1q": "It was valuable, and it was about values.", "v2r": "Slovak teacher, Skyro Bratislava", "v2q": "The film had a great many emotions.", "v3r": "students, Blessed Laura Pedagogical School", "v3q": "It was beautifully shot, and the dialogue was beautiful too.", "ca1": "In the film", "ca2": "you will see", "k1": "Lucas", "k2": "Peter, Lucas’s father", "k3": "Lenka, the carer", "k4": "Charlotte", "so1": "Besides schools, we also had these", "so2": "regular screenings", "t1": "Premiere", "t3p": "Kino Úsmev, open-air", "ppl": "people", "soon": "Next screening, 7 pm", "gu1": "A former head of state came to the Modra screening too.", "gu2": "We invited Zuzana Čaputová at short notice, on the very day of the screening, when we spotted her in a restaurant window.", "ho1": "How it", "ho2": "works", "h1": "Date", "h1p": "We agree a day and time that suits your timetable.", "h2": "Number of students", "h2p": "You tell us how many are coming and which years.", "h3": "Cinema", "h3p": "We choose a local cinema or another suitable venue.", "h4": "Film and discussion", "h4p": "After the film we come on stage and answer questions.", "te1": "Let’s set", "te2": "a date for you.", "onYt": "Open on YouTube"};</script>
+  <script>window.DJ_EN = {"sOn": "Sound on", "sOff": "Sound off", "fSub": "A feature film by the young, for the young", "pit1": "Dávid Tibor Durdjak is only 16 and has made a feature film. After sold-out screenings he now distributes it himself and brings it to students during the school day.", "pa": "Subjects that are hard to open in class", "pap": "Loss, growing up, parents and mental health. Students first live through them in the cinema with a hero their own age, and only then talk about them.", "pb": "A discussion with someone who gets them", "pbp": "After the film the director comes on stage, a peer of your students. They can ask anything, from the story to how you make a film at their age.", "pc": "One morning, very little work for you", "pcp": "Film and discussion take about two hours together and fit into the school programme. We prepare the cinema and the schedule with you.", "stT": "The story", "st1": "After thirteen years, seventeen-year-old Lucas comes to the countryside to see the father he has no contact with.", "st1b": "A summer lies ahead in which he meets Charlotte, the carer Lenka, and questions nobody has answered for him yet.", "st2": "A film about loss, growing up, and parents and children. No lecturing, in the language young people really speak.", "fv1": "Feature, 73 minutes, ages 12 and up", "gl1": "This is what", "gl2": "the screenings look like", "glp": "320 students, Kino Hviezda in Trnava, 4 November 2026. Photos: Jaromír Marek", "vo1": "What students and teachers", "vo2": "said about our film", "v1r": "headteacher, Archbishop’s Grammar School and Secondary Pedagogical School in Trnava", "v1q": "It was valuable, and it was about values.", "v2r": "Slovak teacher, Skyro Bratislava", "v2q": "The film had a great many emotions.", "v3r": "students, Blessed Laura Pedagogical School", "v3q": "It was beautifully shot, and the dialogue was beautiful too.", "ca1": "In the film", "ca2": "you will see", "k1": "Lucas", "k2": "Peter, Lucas’s father", "k3": "Lenka, the carer", "k4": "Charlotte", "so1": "Besides schools, we also had these", "so2": "regular screenings", "t1": "Premiere", "t3p": "Kino Úsmev, open-air", "ppl": "people", "soon": "Next screening, 7 pm", "gu1": "A former head of state came to the Modra screening too.", "gu2": "We invited Zuzana Čaputová at short notice, on the very day of the screening, when we spotted her in a restaurant window.", "ho1": "How it", "ho2": "works", "h1": "Date", "h1p": "We agree a day and time that suits your timetable.", "h2": "Number of students", "h2p": "You tell us how many are coming and which years.", "h3": "Cinema", "h3p": "We choose a local cinema or another suitable venue.", "h4": "Film and discussion", "h4p": "After the film we come on stage and answer questions.", "te1": "Let’s set", "te2": "a date for you."};</script>
   <script src="../vendor/gsap.min.js"></script>
   <script src="../vendor/ScrollTrigger.min.js"></script>
   <script src="../vendor/lenis.min.js"></script>
