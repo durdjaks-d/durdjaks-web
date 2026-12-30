@@ -86,19 +86,64 @@
     });
   }
 
-  /* ---------------- hero monogram: two windows, the back one trails the front ---------------- */
-  const fImgs = $$(".hm--front img"), bImgs = $$(".hm--back img");
-  let hi = 0;
-  const showHero = () => {
-    fImgs.forEach((im, i) => im.classList.toggle("is-on", i === hi));
-    setTimeout(() => bImgs.forEach((im, i) => im.classList.toggle("is-on", i === hi)), 350);
+  /* ---------------- the logo move: the front D steps back and turns grey, a new one grows in its place ---------------- */
+  const MOVE = { duration: 1000, easing: "cubic-bezier(.65,0,.35,1)", fill: "both" };
+  const GROW = { duration: 1350, delay: 250, easing: "cubic-bezier(.25,1,.5,1)", fill: "both" };
+  function zoomMark(svg) {
+    if (reduce || svg.dataset.busy || !svg.animate) return;
+    svg.dataset.busy = 1;
+    const move = $(".dd-move", svg), grow = $(".dd-grow", svg);
+    const a = move.animate([{ transform: "translateX(0)", fill: getComputedStyle(move).fill }, { transform: "translateX(52px)", fill: getComputedStyle($(".dd-back", svg)).fill }], MOVE);
+    const b = grow.animate([{ transform: "scale(0)" }, { transform: "scale(1)" }], GROW);
+    b.onfinish = () => { a.cancel(); b.cancel(); delete svg.dataset.busy; };
+  }
+  const loopMark = (svg, every) => {
+    let seen = false;
+    new IntersectionObserver(([e]) => (seen = e.isIntersecting)).observe(svg);
+    setInterval(() => { if (seen && !document.hidden) zoomMark(svg); }, every);
   };
-  showHero();
+  if (!reduce && window.IntersectionObserver) {
+    const navMark = $(".nav__logo .dd-mark");
+    loopMark(navMark, 7200);
+    loopMark($(".card .dd-mark"), 3600);
+    $(".nav__logo").addEventListener("mouseenter", () => zoomMark(navMark));
+  }
+
+  /* ---------------- hero monogram: the same move with film stills ---------------- */
+  const STILLS = [2, 4, 6, 5, 7, 1, 3].map((n) => `assets/img/still${n}.jpg`);
+  const hero = $(".hero__mark"), front = $(".hm--front"), back = $(".hm--back");
+  let hi = 0, busy = false;
+  async function showHero() {
+    busy = true;
+    try { await swap(); } finally { busy = false; }
+  }
+  async function swap() {
+    const next = STILLS[(hi + 1) % STILLS.length], now = STILLS[hi];
+    const layer = (cls, src) => {
+      const d = document.createElement("div");
+      d.className = `hm hm--front hm--tmp ${cls}`;
+      d.innerHTML = `<div class="hm__in"><img src="${src}" alt="" /></div>`;
+      return d;
+    };
+    const move = layer("", now), grow = layer("hm--grow", next);
+    try { await Promise.all([$("img", move).decode(), $("img", grow).decode()]); } catch (e) { return; }
+    if (hold()) return;
+    hi = (hi + 1) % STILLS.length;
+    grow.style.transform = "scale(0)";
+    hero.append(move, grow);
+    front.style.opacity = 0;
+    move.animate([{ transform: "translateX(0)" }, { transform: "translateX(52%)", boxShadow: "0 0 0 transparent" }], MOVE);
+    $("img", move).animate([{ filter: "grayscale(0) contrast(1) brightness(1)" }, { filter: "grayscale(1) contrast(1.1) brightness(.72)" }], MOVE);
+    await grow.animate([{ transform: "scale(0)" }, { transform: "scale(1)" }], GROW).finished;
+    const f = $("img", front), b = $("img", back);
+    f.src = next; b.src = now;
+    try { await Promise.all([f.decode(), b.decode()]); } catch (e) {}
+    front.style.opacity = "";
+    requestAnimationFrame(() => { move.remove(); grow.remove(); });
+  }
   const discs = $$(".hm__in");
-  setInterval(() => {
-    if (discs.some((d) => d.matches(".is-open, :hover, :focus-visible"))) return; // hold the frame while its caption is read
-    hi = (hi + 1) % fImgs.length; showHero();
-  }, 4200);
+  const hold = () => discs.some((d) => d.matches(".is-open, :hover, :focus-visible")); // keep the frame while its caption is read
+  if (!reduce && hero.animate) setInterval(() => { if (!busy && !hold() && !document.hidden && !$(".loader")) showHero(); }, 4800);
   /* no mouse: a tap opens the caption, a second tap or a tap elsewhere closes it */
   if (!finePointer) addEventListener("click", (e) => {
     const hit = e.target.closest(".hm__in");
@@ -196,11 +241,10 @@
     gsap.registerPlugin(ScrollTrigger);
     const tl = gsap.timeline();
     const count = { v: 0 };
-    tl.set(".l-front", { transformPerspective: 600 })
-      .from(".l-front", { rotationY: -92, opacity: 0, duration: 0.9, ease: "power3.out" })
-      .from(".l-back", { x: -52, opacity: 0, duration: 0.8, ease: "expo.out" }, "-=0.35")
+    zoomMark($(".loader .dd-mark"));
+    tl.from(".loader__mark", { opacity: 0, duration: 0.3, ease: "power2.out" })
       .to(count, { v: 100, duration: 1.3, ease: "power2.inOut", onUpdate: () => ($(".loader__count span").textContent = Math.round(count.v)) }, 0)
-      .to(".loader__mark", { scale: 1.15, duration: 0.5, ease: "power2.in" }, "+=0.05")
+      .to(".loader__mark", { scale: 1.15, duration: 0.5, ease: "power2.in" }, "+=0.3")
       .to(".loader", { clipPath: "inset(0 0 100% 0)", duration: 0.9, ease: "expo.inOut" }, "-=0.15")
       .from(".hero__title .line > span", { yPercent: 110, duration: 1.2, ease: "expo.out", stagger: 0.09 }, "-=0.45")
       .from(".hm--front", { xPercent: -12, opacity: 0, duration: 1.3, ease: "expo.out" }, "-=1.1")

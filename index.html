@@ -27,21 +27,10 @@
     <button class="cover__go" type="button">continue anyway</button>
   </div>
 
-  <!-- SVG symbol: the DD monogram, reused everywhere -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <symbol id="dd" viewBox="0 0 152 200">
-        <path class="dd-back" d="M52 0A100 100 0 0 1 52 200Z" />
-        <path class="dd-front" d="M0 0A100 100 0 0 1 0 200Z" />
-      </symbol>
-      <clipPath id="halfdisc" clipPathUnits="objectBoundingBox"><path d="M0 0A1 .5 0 0 1 0 1Z" /></clipPath>
-    </defs>
-  </svg>
-
   <!-- ===== LOADER ===== -->
   <div class="loader" aria-hidden="true">
     <div class="loader__mark">
-      <svg viewBox="0 0 152 200"><path class="l-back" d="M52 0A100 100 0 0 1 52 200Z"/><path class="l-front" d="M0 0A100 100 0 0 1 0 200Z"/></svg>
+      <svg class="dd-mark" viewBox="0 0 152 200"><path class="dd-back" d="M52 0A100 100 0 0 1 52 200Z"/><path class="dd-front dd-move" d="M0 0A100 100 0 0 1 0 200Z"/><path class="dd-front dd-grow" d="M0 0A100 100 0 0 1 0 200Z"/></svg>
     </div>
     <div class="loader__count"><span>0</span>%</div>
   </div>
@@ -52,7 +41,7 @@
   <!-- ===== NAV ===== -->
   <header class="nav">
     <a href="#top" class="nav__logo" aria-label="DURDJAKS domov">
-      <svg class="dd-icon"><use href="#dd" /></svg>
+      <svg class="dd-icon dd-mark" viewBox="0 0 152 200" aria-hidden="true"><path class="dd-back" d="M52 0A100 100 0 0 1 52 200Z"/><path class="dd-front dd-move" d="M0 0A100 100 0 0 1 0 200Z"/><path class="dd-front dd-grow" d="M0 0A100 100 0 0 1 0 200Z"/></svg>
       <span class="wordmark wordmark--nav" role="img" aria-label="DURDJAKS"><i></i></span>
     </a>
     <nav class="nav__links" aria-label="Hlavná navigácia">
@@ -98,13 +87,13 @@
       <figure class="hero__mark">
         <div class="hm hm--back">
           <button class="hm__in" type="button">
-            <img src="assets/img/still3.jpg" alt="" /><img src="assets/img/still5.jpg" alt="" /><img src="assets/img/still7.jpg" alt="" /><img src="assets/img/still1.jpg" alt="" />
+            <img src="assets/img/still3.jpg" alt="" />
             <span class="hm__cap"><span class="hm__t" data-i18n="filmT">Leto, keď som všetkých stratil</span><span class="hm__y">2026</span><span class="hm__d" lang="en">directed by: <span>Dávid Tibor Durdjak</span></span></span>
           </button>
         </div>
         <div class="hm hm--front">
           <button class="hm__in" type="button">
-            <img src="assets/img/still2.jpg" alt="" /><img src="assets/img/still4.jpg" alt="" /><img src="assets/img/still6.jpg" alt="" /><img src="assets/img/still3.jpg" alt="" />
+            <img src="assets/img/still2.jpg" alt="" />
             <span class="hm__cap"><span class="hm__t" data-i18n="filmT">Leto, keď som všetkých stratil</span><span class="hm__y">2026</span><span class="hm__d" lang="en">directed by: <span>Dávid Tibor Durdjak</span></span></span>
           </button>
         </div>
@@ -184,7 +173,7 @@
           <div class="card__meta"><h4>Oboril</h4><em data-i18n="c5t">Logo & vizuál</em></div>
         </a>
         <div class="card card--black" data-cat="motion">
-          <div class="card__img card__img--dd"><svg viewBox="0 0 152 200" aria-hidden="true"><use href="#dd" /></svg></div>
+          <div class="card__img card__img--dd"><svg class="dd-mark" viewBox="0 0 152 200" aria-hidden="true"><path class="dd-back" d="M52 0A100 100 0 0 1 52 200Z"/><path class="dd-front dd-move" d="M0 0A100 100 0 0 1 0 200Z"/><path class="dd-front dd-grow" d="M0 0A100 100 0 0 1 0 200Z"/></svg></div>
           <div class="card__meta"><h4>DURDJAKS</h4><em data-i18n="c6t">Logo & identita</em></div>
         </div>
       </div>
