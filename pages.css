@@ -87,8 +87,8 @@ html[lang="en"] .voice q { quotes: "“" "”"; }
   .stop:hover .stop__n { transform: translateY(-88px); }
   .stop:hover .stop__i { opacity: 1; transform: none; }
 }
-.guest { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: clamp(28px, 6vw, 110px); align-items: end; padding: clamp(80px, 10vw, 150px) var(--pad) 0; }
-.guest__img img { width: 100%; height: auto; border-radius: 6px; }
+.guest { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: clamp(28px, 6vw, 110px); align-items: end; padding: clamp(80px, 10vw, 150px) var(--pad) 0; }
+.guest__img { width: min(100%, 300px); height: auto; border-radius: 6px; margin-top: 12px; }
 .guest__txt { display: grid; gap: 24px; font-size: clamp(32px, 4.6vw, 76px); line-height: 1.02; font-weight: 200; letter-spacing: -.045em; text-wrap: balance; }
 .guest__s { font-size: clamp(18px, 1.6vw, 24px); line-height: 1.45; letter-spacing: -.01em; font-weight: 300; max-width: 30em; color: var(--fg-2); text-wrap: pretty; }
 
