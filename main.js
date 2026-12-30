@@ -18,7 +18,7 @@
     manifest: "We don’t make content to scroll past. We make images that stop the thumb. Every project starts with what a person should feel, and only then do we talk camera, light and cut. Two layers, one image: your story and our craft.",
     stat1: "disciplines under one roof", stat2: "team from script to final mix", stat3: "fps. Because smoothness is a detail",
     workT1: "Selected", workT2: "frames", fAll: "All", fFoto: "Photo", fBrand: "Ads & brand",
-    featTxt: "A 70-minute coming-of-age feature. Written and directed by Dávid Tibor Durdjak, camera Timofei Gumin, edited by Dušan Milko. Screenings in Trnava, Bratislava, Modra and Košice.",
+    featTxt: "A 73-minute coming-of-age feature. Written and directed by Dávid Tibor Durdjak, camera Timofei Gumin, edited by Dušan Milko. Screenings in Trnava, Bratislava, Modra and Košice.",
     featCta: "I want a project like this →",
     c1: "TSWILE.FILM premiere", c1t: "Event photography", c2: "Screenings Trnava × Modra", c2t: "Distribution & promo",
     c3: "History in 90 seconds", c3t: "Motion explainer and reels", c4t: "Recap video & identity", c5t: "Logo & visuals", c6t: "Logo & identity",
@@ -40,15 +40,17 @@
     ct1: "Let’s shoot", ct2: "your scene.", 
     schT1: "A film worth", schT2: "talking about",
     schLead: "Your students watch The Summer When I Lost Everyone in a cinema, then talk about it with the director, who is their age. The theme is growing up and mental health.",
-    schF1: "Film", schF1v: "Feature, 70 minutes", schF2: "Programme", schF2v: "Screening and discussion, about 2 hours in the morning",
+    schF1: "Film", schF1v: "Feature, 73 minutes", schF2: "Programme", schF2v: "Screening and discussion, about 2 hours in the morning",
     schF3: "For", schF3v: "Secondary schools, also a good fit for years 1 to 3 during final exams", schF4: "Cast",
     schNote: "Around 1,900 people have seen the film, and it is entered for the Slovak national film award Slnko v sieti.",
-    schCta: "Book a date for your school", mailSoon: "E-mail coming soon",
+    schMore: "Trailer, reactions and school dates", more: "More contacts",
+    parLead: "These brands trust our projects. Thanks to them we can grow and bring", parC: "content", parF: "for", mailSoon: "E-mail coming soon",
     toTop: "Back to top ↑", footMade: "Made in Slovakia",
+    ...window.DJ_EN, // subpages bring their own words
   };
   const SK = {};
   $$("[data-i18n]").forEach((el) => (SK[el.dataset.i18n] = el.innerHTML));
-  if (CONTACT) {
+  if (CONTACT && $(".js-mail")) {
     const m = $(".js-mail");
     delete SK.mailSoon; m.removeAttribute("data-i18n");
     m.textContent = CONTACT; m.href = "mailto:" + CONTACT;
@@ -63,6 +65,7 @@
     $$(".lang b").forEach((b) => b.classList.toggle("is-on", b.dataset.l === l));
     try { localStorage.setItem("dj-lang", l); } catch (e) {}
     splitManifest();
+    dispatchEvent(new CustomEvent("dj-lang", { detail: l }));
     if (hasGsap && window.ScrollTrigger) ScrollTrigger.refresh();
     dispatchEvent(new Event("resize"));
   }
@@ -72,6 +75,7 @@
   const accent = /^(obrazy|palec|cítiť|remeslo|images|thumb|feel|craft)/i;
   function splitManifest() {
     const p = $("[data-split]");
+    if (!p) return;
     const text = p.textContent.trim();
     p.innerHTML = text.split(/\s+/).map((w) => `<span class="w${accent.test(w) ? " ital-w" : ""}">${w}</span>`).join(" ");
     if (!hasGsap || reduce) { $$(".w", p).forEach((w) => (w.style.opacity = 1)); return; }
@@ -105,7 +109,7 @@
   if (!reduce && window.IntersectionObserver) {
     const navMark = $(".nav__logo .dd-mark");
     loopMark(navMark, 7200);
-    loopMark($(".card .dd-mark"), 3600);
+    if ($(".card .dd-mark")) loopMark($(".card .dd-mark"), 3600);
     $(".nav__logo").addEventListener("mouseenter", () => zoomMark(navMark));
   }
 
@@ -143,7 +147,7 @@
   }
   const discs = $$(".hm__in");
   const hold = () => discs.some((d) => d.matches(".is-open, :hover, :focus-visible")); // keep the frame while its caption is read
-  if (!reduce && hero.animate) setInterval(() => { if (!busy && !hold() && !document.hidden && !$(".loader")) showHero(); }, 4800);
+  if (hero && !reduce && hero.animate) setInterval(() => { if (!busy && !hold() && !document.hidden && !$(".loader")) showHero(); }, 4800);
   /* no mouse: a tap opens the caption, a second tap or a tap elsewhere closes it */
   if (!finePointer) addEventListener("click", (e) => {
     const hit = e.target.closest(".hm__in");
@@ -163,15 +167,67 @@
     });
 
     /* services floating half-disc image */
-    const float = $(".srv-float"), fimg = $("img", float);
+    const float = $(".srv-float"), fimg = float && $("img", float);
     let fx = 0, fy = 0, tx = 0, ty = 0;
     $$(".srv li").forEach((li) => {
       li.addEventListener("mouseenter", () => { fimg.src = li.dataset.img; float.classList.add("is-on"); });
       li.addEventListener("mouseleave", () => float.classList.remove("is-on"));
     });
-    addEventListener("mousemove", (e) => { tx = e.clientX + 40; ty = e.clientY; });
+    if (float) addEventListener("mousemove", (e) => { tx = e.clientX + 40; ty = e.clientY; });
     const floop = () => { fx += (tx - fx) * 0.12; fy += (ty - fy) * 0.12; float.style.left = fx + "px"; float.style.top = fy + "px"; requestAnimationFrame(floop); };
-    floop();
+    if (float) floop();
+  }
+
+  /* ---------------- eyes in the services list: they look at the pointer, on touch at the middle of the screen ---------------- */
+  const eyes = $$(".eyes");
+  if (eyes.length) {
+    let px = innerWidth / 2, py = innerHeight / 2, queued = false;
+    const look = () => {
+      queued = false;
+      eyes.forEach((e) => {
+        const r = e.getBoundingClientRect();
+        if (r.bottom < -80 || r.top > innerHeight + 80) return;
+        const dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height / 2), d = Math.hypot(dx, dy) || 1, k = d / (d + 60);
+        e.style.setProperty("--x", (dx / d) * k); e.style.setProperty("--y", (dy / d) * k);
+      });
+    };
+    const ask = () => { if (!queued) { queued = true; requestAnimationFrame(look); } };
+    if (finePointer) addEventListener("mousemove", (e) => { px = e.clientX; py = e.clientY; ask(); });
+    addEventListener("scroll", ask, { passive: true });
+    addEventListener("resize", () => { if (!finePointer) { px = innerWidth / 2; py = innerHeight / 2; } ask(); });
+    look();
+    const blink = (e) => { if (reduce) return; e.classList.add("is-shut"); setTimeout(() => e.classList.remove("is-shut"), 130); };
+    eyes.forEach((e) => e.closest("li").addEventListener("mouseenter", () => blink(e)));
+    setInterval(() => { if (!document.hidden) blink(eyes[Math.floor(Math.random() * eyes.length)]); }, 1900);
+  }
+
+  /* ---------------- partners: ... content for ... ---------------- */
+  const sayBox = $(".js-swap");
+  if (sayBox) {
+    const WORDS = {
+      sk: { how: ["iný", "lepší", "odvážnejší", "úprimnejší", "krajší"], who: ["divákov", "ľudí", "Slovensko", "Európu", "svet", "mladých", "starších", "náročnejších"] },
+      en: { how: ["different", "better", "bolder", "more honest", "finer"], who: ["viewers", "people", "Slovakia", "Europe", "the world", "the young", "the older", "the demanding"] },
+    };
+    const slots = $$(".swap", sayBox), at = { how: 0, who: 0 };
+    const fit = (slot) => { slot.style.width = slot.lastElementChild.offsetWidth + 2 + "px"; };
+    const put = (slot, still) => {
+      const list = WORDS[lang][slot.dataset.k], old = slot.lastElementChild, w = document.createElement("i");
+      w.className = "ital" + (still ? "" : " above"); w.textContent = list[at[slot.dataset.k] % list.length];
+      if (still) { slot.replaceChildren(w); fit(slot); return; }
+      slot.append(w); fit(slot);
+      w.classList.remove("above"); old.classList.add("below");
+      setTimeout(() => old.remove(), 1000);
+    };
+    const reset = () => { slots.forEach((s) => put(s, true)); sayBox.setAttribute("aria-label", lang === "en" ? "different content for viewers" : "iný obsah pre divákov"); };
+    addEventListener("dj-lang", reset); addEventListener("resize", () => slots.forEach(fit));
+    if (document.fonts) document.fonts.ready.then(() => slots.forEach(fit));
+    if (!reduce && window.IntersectionObserver) {
+      let turn = 0, timer = 0;
+      new IntersectionObserver(([e]) => {
+        clearInterval(timer);
+        if (e.isIntersecting) timer = setInterval(() => { if (document.hidden) return; const s = slots[turn++ % 2]; at[s.dataset.k]++; put(s); }, 1700);
+      }).observe(sayBox);
+    }
   }
 
   /* ---------------- filters ---------------- */
@@ -213,10 +269,11 @@
 
   /* the D-shaped pill marks the section you are in, and follows the pointer */
   const links = $$(".nav__links a"), pill = $(".nav__pill");
+  const part = (a) => { const id = a.dataset.sec || a.getAttribute("href"); return id[0] === "#" ? $(id) : null; };
   let hovered = null;
   function lightNav() {
     const mid = innerHeight * 0.45;
-    const here = links.filter((a) => { const r = $(a.getAttribute("href")).getBoundingClientRect(); return r.top <= mid && r.bottom > mid; })[0];
+    const here = links.filter((a) => { if (a.dataset.here) return true; const s = part(a); if (!s) return false; const r = s.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; })[0];
     const on = hovered || here;
     links.forEach((a) => {
       a.classList.toggle("is-lit", a === on);
@@ -237,8 +294,10 @@
 
   function intro() {
     document.body.classList.remove("is-loading");
-    if (!hasGsap || reduce) { $(".loader").remove(); return; }
+    const loader = $(".loader");
+    if (!hasGsap || reduce) { if (loader) loader.remove(); return; }
     gsap.registerPlugin(ScrollTrigger);
+    if (loader) {
     const tl = gsap.timeline();
     const count = { v: 0 };
     zoomMark($(".loader .dd-mark"));
@@ -250,14 +309,30 @@
       .from(".hm--front", { xPercent: -12, opacity: 0, duration: 1.3, ease: "expo.out" }, "-=1.1")
       .from(".hm--back", { xPercent: -52, opacity: 0, duration: 1.4, ease: "expo.out" }, "-=1.0")
       .from([".hero__lead", ".hero__cta", ".nav"], { opacity: 0, y: 20, duration: 0.9, ease: "expo.out", stagger: 0.08, clearProps: "transform,opacity" }, "-=1")
-      .add(() => $(".loader").remove());
+      .add(() => loader.remove());
+    // hero drifts on scroll
+    gsap.to(".hero__mark", { yPercent: 10, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    // film strip: pinned horizontal scroll on desktop
+    ScrollTrigger.matchMedia({
+      "(min-width: 721px)": () => {
+        const track = $(".strip__track");
+        const dist = () => track.scrollWidth - $(".strip").clientWidth;
+        gsap.to(track, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: ".feature", start: "center center", end: () => "+=" + dist(), pin: true, scrub: 0.6, invalidateOnRefresh: true } });
+      },
+    });
+    }
 
+    // photos that travel sideways while the page scrolls
+    $$(".glide__track").forEach((t) => {
+      const dist = () => t.scrollWidth - t.parentElement.clientWidth;
+      gsap.fromTo(t, { x: 0 }, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: t.parentElement, start: "top 85%", end: "bottom 5%", scrub: 0.5, invalidateOnRefresh: true } });
+    });
     // section titles rise
     $$(".big, .contact__title").forEach((h) => {
       gsap.from(h.children, { yPercent: 60, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, scrollTrigger: { trigger: h, start: "top 85%" } });
     });
     // cards + rows
-    gsap.utils.toArray(".card, .member, .process__step, .schools__img, .schools__txt").forEach((el) => {
+    gsap.utils.toArray(".card, .member, .process__step, .schools__img, .schools__txt, .rise").forEach((el) => {
       gsap.from(el, { y: 60, opacity: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 90%" } });
     });
     gsap.utils.toArray(".srv li").forEach((el, i) => {
@@ -272,19 +347,8 @@
       const o = { v: 0 };
       gsap.to(o, { v: +el.dataset.count, duration: 1.6, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" }, onUpdate: () => (el.textContent = Math.round(o.v)) });
     });
-    // hero title drifts apart on scroll
-    gsap.to(".hero__mark", { yPercent: 10, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
-    // marquee skew with velocity
-    // film strip: pinned horizontal scroll on desktop
-    ScrollTrigger.matchMedia({
-      "(min-width: 721px)": () => {
-        const track = $(".strip__track");
-        const dist = () => track.scrollWidth - $(".strip").clientWidth;
-        gsap.to(track, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: ".feature", start: "center center", end: () => "+=" + dist(), pin: true, scrub: 0.6, invalidateOnRefresh: true } });
-      },
-    });
     // clapperboard: the top stick claps shut when the contact section arrives
-    gsap.fromTo(".clap__top", { rotation: -7 }, { rotation: 0, duration: 0.45, ease: "power4.in", scrollTrigger: { trigger: ".slate", start: "top 62%" } });
+    if ($(".slate")) gsap.fromTo(".clap__top", { rotation: -7 }, { rotation: 0, duration: 0.45, ease: "power4.in", scrollTrigger: { trigger: ".slate", start: "top 62%" } });
     // footer: the name rises from behind the bar
     gsap.fromTo(".wordmark--huge", { yPercent: 125 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".footer__mark", start: "top 96%", end: "bottom 94%", scrub: 0.5 } });
   }
@@ -309,6 +373,14 @@
     }).observe(slot);
   }
 
-  if (document.readyState === "complete") intro();
-  else addEventListener("load", intro);
+  /* a link to a section (/#skoly): the pinned film strip adds height, so aim again once the layout is final */
+  function start() {
+    intro();
+    const t = /^#[\w-]+$/.test(location.hash) && location.hash !== "#top" && $(location.hash);
+    if (!t) return;
+    if (hasGsap && window.ScrollTrigger) ScrollTrigger.refresh();
+    if (lenis) { lenis.resize(); lenis.scrollTo(t, { offset: -20, immediate: true, force: true }); } else t.scrollIntoView();
+  }
+  if (document.readyState === "complete") start();
+  else addEventListener("load", start);
 })();
