@@ -20,6 +20,9 @@
     workT1: "Selected", workT2: "frames", fAll: "All", fFoto: "Photo", fBrand: "Ads & brand",
     featTxt: "A 73-minute coming-of-age feature. Written and directed by Dávid Tibor Durdjak, camera Timofei Gumin, edited by Dušan Milko. Screenings in Trnava, Bratislava, Modra and Košice.",
     featCta: "I want a project like this →",
+    polChip: "Music video, 2026",
+    polTxt: "Music video for Matej Gjacko's single Polnoc (Midnight). Directed by Dávid Tibor Durdjak, camera Timofei Gumin. Shot in September 2026 at the Aeroklub Bratislava airfield, and we wrapped exactly at midnight. On-set photos by Jaromír Marek.",
+    polCta: "Watch the video →",
     c1: "TSWILE.FILM premiere", c1t: "Event photography", c2: "Screenings Trnava × Modra", c2t: "Distribution & promo",
     c3: "History in 90 seconds", c3t: "Motion explainer and reels", c4t: "Recap video & identity", c5t: "Logo & visuals", c6t: "Logo & identity",
     srvT1: "What we", srvT2: "shoot",
@@ -236,7 +239,7 @@
       $$(".filters button").forEach((x) => x.classList.toggle("is-on", x === b));
       const f = b.dataset.f;
       $$(".grid .card, .feature").forEach((c) => c.classList.toggle("is-dim", f !== "all" && c.dataset.cat !== f));
-      $(".feature").style.opacity = f === "all" || f === "film" ? 1 : 0.14;
+      $$(".feature").forEach((c) => (c.style.opacity = f === "all" || f === "film" ? 1 : 0.14));
     })
   );
 
@@ -315,9 +318,10 @@
     // film strip: pinned horizontal scroll on desktop
     ScrollTrigger.matchMedia({
       "(min-width: 721px)": () => {
-        const track = $(".strip__track");
-        const dist = () => track.scrollWidth - $(".strip").clientWidth;
-        gsap.to(track, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: ".feature", start: "center center", end: () => "+=" + dist(), pin: true, scrub: 0.6, invalidateOnRefresh: true } });
+        $$(".feature").forEach((el) => {
+          const track = $(".strip__track", el), box = $(".strip", el), dist = () => track.scrollWidth - box.clientWidth;
+          gsap.to(track, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: el, start: "center center", end: () => "+=" + dist(), pin: true, scrub: 0.6, invalidateOnRefresh: true } });
+        });
       },
     });
     }
