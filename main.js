@@ -18,6 +18,8 @@
     manifest: "We don’t make content to scroll past. We make images that stop the thumb. Every project starts with what a person should feel, and only then do we talk camera, light and cut. Two layers, one image: your story and our craft.",
     stat1: "disciplines under one roof", stat2: "team from script to final mix", stat3: "fps. Because smoothness is a detail",
     workT1: "Selected", workT2: "frames", fAll: "All", fFoto: "Photo", fBrand: "Ads & brand",
+    featT1: "The Summer When", featT2: "I Lost Everyone", polT: "Matej Gjacko, Polnoc",
+    moT: "Zuzana Čaputová came to the Modra screening too.", moP: "Screening in the courtyard of Modra manor, 29 August 2026. Photo: Jaromír Marek",
     featTxt: "A 73-minute coming-of-age feature. Written and directed by Dávid Tibor Durdjak, camera Timofei Gumin, edited by Dušan Milko. Screenings in Trnava, Bratislava, Modra and Košice.",
     featCta: "I want a project like this →",
     polChip: "Music video, 2026",
@@ -76,20 +78,21 @@
 
   /* ---------------- manifest word split ---------------- */
   const accent = /^(obrazy|palec|cítiť|remeslo|images|thumb|feel|craft)/i;
+  let fills = [];
   function splitManifest() {
-    const p = $("[data-split]");
-    if (!p) return;
-    const text = p.textContent.trim();
-    p.innerHTML = text.split(/\s+/).map((w) => `<span class="w${accent.test(w) ? " ital-w" : ""}">${w}</span>`).join(" ");
-    if (!hasGsap || reduce) { $$(".w", p).forEach((w) => (w.style.opacity = 1)); return; }
-    if (window.__manST) window.__manST.kill();
-    const words = $$(".w", p);
-    window.__manST = ScrollTrigger.create({
-      trigger: p, start: "top 80%", end: "bottom 45%", scrub: true,
-      onUpdate: (self) => {
-        const n = Math.round(self.progress * words.length);
-        words.forEach((w, i) => (w.style.opacity = i < n ? 1 : 0.14));
-      },
+    fills.forEach((t) => t.kill()); fills = [];
+    $$("[data-split]").forEach((p) => {
+      const text = p.textContent.trim();
+      p.innerHTML = text.split(/[ \n]+/).map((w) => `<span class="w${accent.test(w) ? " ital-w" : ""}">${w}</span>`).join(" ");
+      const words = $$(".w", p);
+      if (!hasGsap || reduce) { words.forEach((w) => (w.style.opacity = 1)); return; }
+      fills.push(ScrollTrigger.create({
+        trigger: p, start: "top 80%", end: "bottom 45%", scrub: true,
+        onUpdate: (self) => {
+          const n = Math.round(self.progress * words.length);
+          words.forEach((w, i) => (w.style.opacity = i < n ? 1 : 0.14));
+        },
+      }));
     });
   }
 
@@ -117,33 +120,34 @@
   }
 
   /* ---------------- hero monogram: the same move with film stills ---------------- */
-  const STILLS = [2, 4, 6, 5, 7, 1, 3].map((n) => `assets/img/still${n}.jpg`);
+  const SLIDES = [["still2", "filmT"], ["polnoc4", "polT"], ["still7", "filmT"], ["polnoc3", "polT"], ["still5", "filmT"], ["polnoc1", "polT"], ["still1", "filmT"], ["polnoc2", "polT"]]
+    .map(([n, t]) => ({ src: `assets/img/${n}.jpg`, t }));
   const hero = $(".hero__mark"), front = $(".hm--front"), back = $(".hm--back");
   let hi = 0, busy = false;
   async function showHero() {
     busy = true;
     try { await swap(); } finally { busy = false; }
   }
+  const caption = (d, s) => { const t = $(".hm__t", d); t.dataset.i18n = s.t; t.textContent = (lang === "en" ? EN : SK)[s.t]; };
   async function swap() {
-    const next = STILLS[(hi + 1) % STILLS.length], now = STILLS[hi];
-    const layer = (cls, src) => {
+    const now = SLIDES[hi], next = SLIDES[(hi + 1) % SLIDES.length];
+    const layer = (cls, s) => {
       const d = document.createElement("div");
       d.className = `hm hm--front hm--tmp ${cls}`;
-      d.innerHTML = `<div class="hm__in"><img src="${src}" alt="" /></div>`;
+      d.innerHTML = `<div class="hm__in"><img src="${s.src}" alt="" /></div>`;
       return d;
     };
     const move = layer("", now), grow = layer("hm--grow", next);
     try { await Promise.all([$("img", move).decode(), $("img", grow).decode()]); } catch (e) { return; }
     if (hold()) return;
-    hi = (hi + 1) % STILLS.length;
+    hi = (hi + 1) % SLIDES.length;
     grow.style.transform = "scale(0)";
     hero.append(move, grow);
     front.style.opacity = 0;
-    move.animate([{ transform: "translateX(0)" }, { transform: "translateX(52%)", boxShadow: "0 0 0 transparent" }], MOVE);
-    $("img", move).animate([{ filter: "grayscale(0) contrast(1) brightness(1)" }, { filter: "grayscale(1) contrast(1.1) brightness(.72)" }], MOVE);
+    move.animate([{ transform: "translateX(0)" }, { transform: "translateX(51.515%)", boxShadow: "0 0 0 transparent" }], MOVE);
     await grow.animate([{ transform: "scale(0)" }, { transform: "scale(1)" }], GROW).finished;
     const f = $("img", front), b = $("img", back);
-    f.src = next; b.src = now;
+    f.src = next.src; b.src = now.src; caption(front, next); caption(back, now);
     try { await Promise.all([f.decode(), b.decode()]); } catch (e) {}
     front.style.opacity = "";
     requestAnimationFrame(() => { move.remove(); grow.remove(); });
@@ -238,7 +242,7 @@
     b.addEventListener("click", () => {
       $$(".filters button").forEach((x) => x.classList.toggle("is-on", x === b));
       const f = b.dataset.f;
-      $$(".grid .card, .feature").forEach((c) => c.classList.toggle("is-dim", f !== "all" && c.dataset.cat !== f));
+      $$(".grid .card, .feature, .moment").forEach((c) => c.classList.toggle("is-dim", f !== "all" && c.dataset.cat !== f));
       $$(".feature").forEach((c) => (c.style.opacity = f === "all" || f === "film" ? 1 : 0.14));
     })
   );
@@ -326,10 +330,14 @@
     });
     }
 
-    // photos that travel sideways while the page scrolls
-    $$(".glide__track").forEach((t) => {
-      const dist = () => t.scrollWidth - t.parentElement.clientWidth;
-      gsap.fromTo(t, { x: 0 }, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: t.parentElement, start: "top 85%", end: "bottom 5%", scrub: 0.5, invalidateOnRefresh: true } });
+    // big photos open up, film stills drift slowly
+    $$(".moment__p").forEach((p) => {
+      gsap.timeline({ scrollTrigger: { trigger: p, start: "top 95%", end: "top 22%", scrub: 0.6 } })
+        .fromTo(p, { clipPath: "inset(14% 16% 14% 16% round 40px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "power1.out" }, 0)
+        .fromTo($("img", p), { scale: 1.22 }, { scale: 1, ease: "power1.out" }, 0);
+    });
+    $$(".scene > img").forEach((img) => {
+      gsap.fromTo(img, { scale: 1.14 }, { scale: 1, ease: "none", scrollTrigger: { trigger: img.parentElement, start: "top bottom", end: "bottom top", scrub: 0.4 } });
     });
     // section titles rise
     $$(".big, .contact__title").forEach((h) => {
@@ -349,7 +357,7 @@
     // counters
     $$("[data-count]").forEach((el) => {
       const o = { v: 0 };
-      gsap.to(o, { v: +el.dataset.count, duration: 1.6, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" }, onUpdate: () => (el.textContent = Math.round(o.v)) });
+      gsap.to(o, { v: +el.dataset.count, duration: 1.6, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" }, onUpdate: () => (el.textContent = String(Math.round(o.v)).replace(/\B(?=(\d{3})+$)/g, "\u00a0") + (el.dataset.unit || "")) });
     });
     // clapperboard: the top stick claps shut when the contact section arrives
     if ($(".slate")) gsap.fromTo(".clap__top", { rotation: -7 }, { rotation: 0, duration: 0.45, ease: "power4.in", scrollTrigger: { trigger: ".slate", start: "top 62%" } });

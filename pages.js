@@ -35,6 +35,28 @@
     document.addEventListener("visibilitychange", () => { if (document.hidden) players.forEach((p) => p.v.pause()); else look(); });
   }
 
+  /* photo gallery */
+  $$(".gal").forEach((g) => {
+    const items = $$(".gal__i", g), nav = g.nextElementSibling, dots = $(".gal__dots", nav), btns = $$(".gal__b", nav);
+    let at = -1;
+    items.forEach(() => dots.append(document.createElement("i")));
+    const mark = () => {
+      const mid = g.scrollLeft + g.clientWidth / 2;
+      const n = items.reduce((b, el, i) => { const d = Math.abs(el.offsetLeft - g.offsetLeft + el.offsetWidth / 2 - mid); return d < b[1] ? [i, d] : b; }, [0, 1e9])[0];
+      if (n === at) return;
+      at = n;
+      items.forEach((el, i) => el.classList.toggle("is-on", i === n));
+      [...dots.children].forEach((d, i) => d.classList.toggle("is-on", i === n));
+      btns[0].disabled = n === 0; btns[1].disabled = n === items.length - 1;
+    };
+    const go = (n) => { const el = items[Math.max(0, Math.min(items.length - 1, n))]; g.scrollTo({ left: el.offsetLeft - g.offsetLeft - (g.clientWidth - el.offsetWidth) / 2, behavior: calm ? "auto" : "smooth" }); };
+    btns.forEach((b) => b.addEventListener("click", () => go(at + +b.dataset.d)));
+    items.forEach((el, i) => el.addEventListener("click", () => { if (i !== at) go(i); }));
+    g.addEventListener("keydown", (e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); go(at + (e.key === "ArrowRight" ? 1 : -1)); } });
+    g.addEventListener("scroll", mark, { passive: true }); addEventListener("resize", mark);
+    mark();
+  });
+
   /* no mouse: tap a screening to see the place, the audience and the date */
   const stops = $$(".stop");
   stops.forEach((s) => s.addEventListener("click", () => stops.forEach((o) => o.classList.toggle("is-open", o === s && !s.classList.contains("is-open")))));
