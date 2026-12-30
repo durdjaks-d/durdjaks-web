@@ -209,7 +209,7 @@
       en: { how: ["different", "better", "bolder", "more honest", "finer"], who: ["viewers", "people", "Slovakia", "Europe", "the world", "the young", "the older", "the demanding"] },
     };
     const slots = $$(".swap", sayBox), at = { how: 0, who: 0 };
-    const fit = (slot) => { slot.style.width = slot.lastElementChild.offsetWidth + 2 + "px"; };
+    const fit = (slot) => { const w = slot.lastElementChild; slot.style.width = w.offsetWidth - 2 * parseFloat(getComputedStyle(w).paddingLeft) + 2 + "px"; };
     const put = (slot, still) => {
       const list = WORDS[lang][slot.dataset.k], old = slot.lastElementChild, w = document.createElement("i");
       w.className = "ital" + (still ? "" : " above"); w.textContent = list[at[slot.dataset.k] % list.length];
@@ -305,7 +305,7 @@
       .to(count, { v: 100, duration: 1.3, ease: "power2.inOut", onUpdate: () => ($(".loader__count span").textContent = Math.round(count.v)) }, 0)
       .to(".loader__mark", { scale: 1.15, duration: 0.5, ease: "power2.in" }, "+=0.3")
       .to(".loader", { clipPath: "inset(0 0 100% 0)", duration: 0.9, ease: "expo.inOut" }, "-=0.15")
-      .from(".hero__title .line > span", { yPercent: 110, duration: 1.2, ease: "expo.out", stagger: 0.09 }, "-=0.45")
+      .from(".hero__title .line > span", { yPercent: 45, opacity: 0, duration: 1.2, ease: "expo.out", stagger: 0.09 }, "-=0.45")
       .from(".hm--front", { xPercent: -12, opacity: 0, duration: 1.3, ease: "expo.out" }, "-=1.1")
       .from(".hm--back", { xPercent: -52, opacity: 0, duration: 1.4, ease: "expo.out" }, "-=1.0")
       .from([".hero__lead", ".hero__cta", ".nav"], { opacity: 0, y: 20, duration: 0.9, ease: "expo.out", stagger: 0.08, clearProps: "transform,opacity" }, "-=1")
@@ -350,7 +350,7 @@
     // clapperboard: the top stick claps shut when the contact section arrives
     if ($(".slate")) gsap.fromTo(".clap__top", { rotation: -7 }, { rotation: 0, duration: 0.45, ease: "power4.in", scrollTrigger: { trigger: ".slate", start: "top 62%" } });
     // footer: the name rises from behind the bar
-    gsap.fromTo(".wordmark--huge", { yPercent: 125 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".footer__mark", start: "top 96%", end: "bottom 94%", scrub: 0.5 } });
+    gsap.fromTo(".wordmark--huge", { yPercent: 22, opacity: 0 }, { yPercent: 0, opacity: 1, ease: "none", scrollTrigger: { trigger: ".footer__mark", start: "top 96%", end: "bottom 94%", scrub: 0.5 } });
   }
 
   /* ---------------- footer: We make ... art. ---------------- */
