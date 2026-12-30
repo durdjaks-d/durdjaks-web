@@ -51,10 +51,12 @@
   <main id="top">
 
     <section class="film on-dark">
-      <h1 class="film__logo"><img class="lg-sk" src="../assets/img/skoly/logo-sk.svg" width="648" height="302" alt="Leto, keď som všetkých stratil" /><img class="lg-en" src="../assets/img/skoly/logo-en.png" width="1225" height="547" alt="The Summer When I Lost Everyone" /></h1>
       <div class="film__v js-vid"><video preload="auto" muted loop playsinline></video><button class="play" type="button" aria-label="Trailer"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 8a13 12 0 0 1 0 24Z"/></svg></button><button class="snd" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/><path class="snd__w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="snd__on" data-i18n="sOn">Zapnúť zvuk</span><span class="snd__off" data-i18n="sOff">Vypnúť zvuk</span></button></div>
-      <script>(function(){var v=document.querySelector(".film__v video"),n=matchMedia("(max-aspect-ratio: 1/1)").matches?"trailer-m":"trailer";v.poster="../assets/video/"+n+".jpg";v.src="../assets/video/"+n+".mp4"})()</script>
-      <p class="film__sub" data-i18n="fSub">Celovečerný film od mladých pre mladých</p>
+      <script>(function(){var v=document.querySelector(".film__v video"),n=matchMedia("(max-aspect-ratio: 1/1)").matches?"trailer-m":"trailer";v.poster="../assets/video/"+n+".jpg?2";v.src="../assets/video/"+n+".mp4?2"})()</script>
+      <div class="film__t">
+        <h1 class="film__logo"><img class="lg-sk" src="../assets/img/skoly/logo-sk.svg" width="648" height="302" alt="Leto, keď som všetkých stratil" /><img class="lg-en" src="../assets/img/skoly/logo-en.png" width="1225" height="547" alt="The Summer When I Lost Everyone" /></h1>
+        <p class="film__sub" data-i18n="fSub">Celovečerný film od mladých pre mladých</p>
+      </div>
     </section>
 
     <section class="pitch">
@@ -118,6 +120,30 @@
       </div>
     </section>
 
+    <section class="press">
+      <div class="section-head"><h2 class="big big--s"><span class="grot" data-i18n="pr1">Napísali</span> <span class="ital tone" data-i18n="pr2">o filme</span></h2></div>
+      <div class="press__grid">
+        <a class="quote rise" href="https://dennikn.sk/4777945/videjka-smartfonom-robia-mnohi-rovesnici-toto-je-vsak-ine-hovori-david-ktory-v-strnastich-nataca-autorsky-hrany-film/" target="_blank" rel="noopener"><b>Denník N</b><q class="ital" data-i18n="n1">Žiak základnej školy Dávid Tibor Durdjak usmerňoval viac ako 20-členný štáb, vystupoval pritom suverénne.</q><span data-i18n="n1s">Andrej Bán, reportáž z natáčania, 5. 8. 2025</span></a>
+        <a class="quote rise" href="https://trnavske.radio/2026/06/20/patnastrocny-reziser-vypredava-kino-boli-sme-na-trnavskej-premiere-filmu-leto-ked-som-vsetkych-stratil/" target="_blank" rel="noopener"><b>Trnavské rádio</b><q class="ital" data-i18n="n2">Triumfom bola plná sála a veľký záujem divákov o tvorbu rodáka z Piešťan.</q><span data-i18n="n2s">Michaela Martišíková, 20. 6. 2026</span></a>
+        <a class="quote rise" href="https://vobraze.sk/kultura/mlady-filmar-david-tibor-durdjak-prichadza-do-r-soboty-s-celovecernym-debutom-dostal-sa-do-sutaze-slnko-v-sieti/" target="_blank" rel="noopener"><b>vobraze.sk</b><q class="ital" data-i18n="n3">Projekt vznikol bez inštitucionálnej podpory a klasického distribučného partnera.</q><span data-i18n="n3s">26. 12. 2026</span></a>
+        <a class="quote rise" href="https://dennikn.sk/blog/5595903/stratene-leta-nasej-mladeze/" target="_blank" rel="noopener"><b>Blog N</b><q class="ital" data-i18n="n4">Dávid Tibor Durdjak, pochádzajúci z Trnavy, vzbudil veľkú pozornosť slovenskej kultúrnej scény.</q><span data-i18n="n4s">Martin Droppa, blog na webe Denníka N, 1. 10. 2026</span></a>
+      </div>
+      <p class="press__more"><span data-i18n="pr3">Reportáž o filme priniesla aj</span> <a href="https://www.instagram.com/reel/DboDkfYxBn4/" target="_blank" rel="noopener">STVR</a> <span data-i18n="and">a</span> <a href="https://www.instagram.com/reel/Dcy3WZetg-b/" target="_blank" rel="noopener">Rádio Regina</a>.</p>
+    </section>
+
+    <section class="indie on-dark">
+      <div class="indie__t rise">
+        <h2 class="big big--s"><span class="grot" data-i18n="in1">Nezávislý film,</span> <span class="ital tone" data-i18n="in2">ktorý podporili ľudia</span></h2>
+        <p data-i18n="in3">Nakrútili sme ho bez grantu. Dokončiť ho pomohla zbierka na Donio a dnes je film prihlásený do národných filmových cien Slnko v sieti.</p>
+        <div class="indie__l"><a class="btn btn--light" href="https://donio.sk/tswile-film" target="_blank" rel="noopener"><span data-i18n="in4">Pozrieť zbierku na Donio</span></a><a class="ig" href="https://www.instagram.com/tswile.film/" target="_blank" rel="noopener" aria-label="Instagram, tswile.film"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg><span>tswile.film</span></a></div>
+      </div>
+      <dl class="indie__n">
+        <div class="rise"><dt>10 698 €</dt><dd data-i18n="ix1">vyzbieraných na Donio</dd></div>
+        <div class="rise"><dt>165</dt><dd data-i18n="ix2">ľudí, ktorí film podporili</dd></div>
+        <div class="rise"><dt>13</dt><dd data-i18n="ix3">natáčacích dní v lete 2025</dd></div>
+      </dl>
+    </section>
+
     <section class="cast">
       <div class="section-head"><h2 class="big big--s"><span class="grot" data-i18n="ca1">Vo filme</span> <span class="ital tone" data-i18n="ca2">účinkujú</span></h2></div>
       <div class="cast__row">
@@ -160,6 +186,20 @@
       </ol>
     </section>
 
+    <section class="faq light">
+      <div class="section-head"><h2 class="big big--s"><span class="grot" data-i18n="fq1">Na toto sa nás</span> <span class="ital tone" data-i18n="fq2">školy pýtajú</span></h2></div>
+      <div class="faq__l">
+        <details class="qa"><summary data-i18n="q0">Koľko premietanie stojí?</summary><p data-i18n="a0">5 € na študenta. V cene je kino, technika aj diskusia s režisérom.</p></details>
+        <details class="qa"><summary data-i18n="q1">Ako dlho to trvá?</summary><p data-i18n="a1">Film má 73 minút. S diskusiou počítajte asi s dvoma hodinami dopoludnia.</p></details>
+        <details class="qa"><summary data-i18n="q2">Od akého veku je film vhodný?</summary><p data-i18n="a2">Od 12 rokov. Nie sú v ňom vulgarizmy ani explicitné scény.</p></details>
+        <details class="qa"><summary data-i18n="q3">Môžem si film najprv pozrieť?</summary><p data-i18n="a3">Áno. Pošleme vám ho na pozretie, vám aj školskej psychologičke či psychológovi, aby ste vedeli posúdiť, či sa pre vašich študentov hodí.</p></details>
+        <details class="qa"><summary data-i18n="q4">Dá sa to zaradiť do vyučovania?</summary><p data-i18n="a4">Áno, ako výchovno-vzdelávacia akcia v čase vyučovania. Rozhodnutie je na škole.</p></details>
+        <details class="qa"><summary data-i18n="q5">Ktoré termíny sú najlepšie?</summary><p data-i18n="a5">Marec až máj. Počas maturít býva pre 1. až 3. ročník ťažké nájsť program a toto je celé dopoludnie. Dobre sedí aj jún.</p></details>
+        <details class="qa"><summary data-i18n="q6">Musíme ísť do kina?</summary><p data-i18n="a6">Najradšej premietame v kine vo vašom okolí. Ak vám to organizačne nevychádza, napíšte nám a dohodneme sa, či prídeme s filmom k vám do školy.</p></details>
+        <details class="qa"><summary data-i18n="q7">Čo povieme rodičom?</summary><p data-i18n="a7">Pošleme vám hotový list pre rodičov, stačí ho rozoslať.</p></details>
+      </div>
+    </section>
+
     <section class="contact" id="termin">
       <div class="slate">
         <div class="clap" aria-hidden="true"><i class="clap__top"></i><i class="clap__base"></i></div>
@@ -168,6 +208,7 @@
           <div class="contact__row">
             <a class="mail" href="mailto:ahoj@durdjaks.com?subject=Premietanie%20pre%20%C5%A1kolu">ahoj@durdjaks.com</a>
             <a class="tel" href="tel:+421910237272">0910 237 272</a>
+            <a class="ig" href="https://www.instagram.com/tswile.film/" target="_blank" rel="noopener" aria-label="Instagram, tswile.film"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg><span>tswile.film</span></a>
           </div>
         </div>
       </div>
@@ -185,7 +226,7 @@
     </div>
   </footer>
 
-  <script>window.DJ_EN = {"sOn": "Sound on", "sOff": "Sound off", "fSub": "A feature film by the young, for the young", "pit1": "Dávid Tibor Durdjak is only 16 and has made a feature film. After sold-out screenings he now distributes it himself and brings it to students during the school day.", "pa": "Subjects that are hard to open in class", "pap": "Loss, growing up, parents and mental health. Students first live through them in the cinema with a hero their own age, and only then talk about them.", "pb": "A discussion with someone who gets them", "pbp": "After the film the director comes on stage, a peer of your students. They can ask anything, from the story to how you make a film at their age.", "pc": "One morning, very little work for you", "pcp": "Film and discussion take about two hours together and fit into the school programme. We prepare the cinema and the schedule with you.", "stT": "The story", "st1": "After thirteen years, seventeen-year-old Lucas comes to the countryside to see the father he has no contact with.", "st1b": "A summer lies ahead in which he meets Charlotte, the carer Lenka, and questions nobody has answered for him yet.", "st2": "A film about loss, growing up, and parents and children. No lecturing, in the language young people really speak.", "fv1": "Feature, 73 minutes, ages 12 and up", "gl1": "This is what", "gl2": "the screenings look like", "glp": "320 students, Kino Hviezda in Trnava, 4 November 2026. Photos: Jaromír Marek", "vo1": "What students and teachers", "vo2": "said about our film", "v1r": "headteacher, Archbishop’s Grammar School and Secondary Pedagogical School in Trnava", "v1q": "It was valuable, and it was about values.", "v2r": "Slovak teacher, Skyro Bratislava", "v2q": "The film had a great many emotions.", "v3r": "students, Blessed Laura Pedagogical School", "v3q": "It was beautifully shot, and the dialogue was beautiful too.", "ca1": "In the film", "ca2": "you will see", "k1": "Lucas", "k2": "Peter, Lucas’s father", "k3": "Lenka, the carer", "k4": "Charlotte", "so1": "Besides schools, we also had these", "so2": "regular screenings", "t1": "Premiere", "t3p": "Kino Úsmev, open-air", "ppl": "people", "soon": "Next screening, 7 pm", "gu1": "A former head of state came to the Modra screening too.", "gu2": "We invited Zuzana Čaputová at short notice, on the very day of the screening, when we spotted her in a restaurant window.", "ho1": "How it", "ho2": "works", "h1": "Date", "h1p": "We agree a day and time that suits your timetable.", "h2": "Number of students", "h2p": "You tell us how many are coming and which years.", "h3": "Cinema", "h3p": "We choose a local cinema or another suitable venue.", "h4": "Film and discussion", "h4p": "After the film we come on stage and answer questions.", "te1": "Let’s set", "te2": "a date for you."};</script>
+  <script>window.DJ_EN = {"sOn": "Sound on", "sOff": "Sound off", "fSub": "A feature film by the young, for the young", "pit1": "Dávid Tibor Durdjak is only 16 and has made a feature film. After sold-out screenings he now distributes it himself and brings it to students during the school day.", "pa": "Subjects that are hard to open in class", "pap": "Loss, growing up, parents and mental health. Students first live through them in the cinema with a hero their own age, and only then talk about them.", "pb": "A discussion with someone who gets them", "pbp": "After the film the director comes on stage, a peer of your students. They can ask anything, from the story to how you make a film at their age.", "pc": "One morning, very little work for you", "pcp": "Film and discussion take about two hours together and fit into the school programme. We prepare the cinema and the schedule with you.", "stT": "The story", "st1": "After thirteen years, seventeen-year-old Lucas comes to the countryside to see the father he has no contact with.", "st1b": "A summer lies ahead in which he meets Charlotte, the carer Lenka, and questions nobody has answered for him yet.", "st2": "A film about loss, growing up, and parents and children. No lecturing, in the language young people really speak.", "fv1": "Feature, 73 minutes, ages 12 and up", "gl1": "This is what", "gl2": "the screenings look like", "glp": "320 students, Kino Hviezda in Trnava, 4 November 2026. Photos: Jaromír Marek", "vo1": "What students and teachers", "vo2": "said about our film", "v1r": "headteacher, Archbishop’s Grammar School and Secondary Pedagogical School in Trnava", "v1q": "It was valuable, and it was about values.", "v2r": "Slovak teacher, Skyro Bratislava", "v2q": "The film had a great many emotions.", "v3r": "students, Blessed Laura Pedagogical School", "v3q": "It was beautifully shot, and the dialogue was beautiful too.", "ca1": "In the film", "ca2": "you will see", "k1": "Lucas", "k2": "Peter, Lucas’s father", "k3": "Lenka, the carer", "k4": "Charlotte", "so1": "Besides schools, we also had these", "so2": "regular screenings", "t1": "Premiere", "t3p": "Kino Úsmev, open-air", "ppl": "people", "soon": "Next screening, 7 pm", "gu1": "A former head of state came to the Modra screening too.", "gu2": "We invited Zuzana Čaputová at short notice, on the very day of the screening, when we spotted her in a restaurant window.", "ho1": "How it", "ho2": "works", "h1": "Date", "h1p": "We agree a day and time that suits your timetable.", "h2": "Number of students", "h2p": "You tell us how many are coming and which years.", "h3": "Cinema", "h3p": "We choose a local cinema or another suitable venue.", "h4": "Film and discussion", "h4p": "After the film we come on stage and answer questions.", "te1": "Let’s set", "te2": "a date for you.", "n1": "Primary school pupil Dávid Tibor Durdjak directed a crew of more than 20 and did it with complete confidence.", "n2": "The triumph was a full house and great interest from the audience in the work of the Piešťany native.", "n3": "The project was made without institutional support or a traditional distribution partner.", "n4": "Dávid Tibor Durdjak from Trnava has drawn great attention from the Slovak cultural scene.", "n1s": "Andrej Bán, report from the set, 5 Aug 2025", "n2s": "Michaela Martišíková, 20 Jun 2026", "n3s": "26 Dec 2026", "n4s": "Martin Droppa, blog on the Denník N website, 1 Oct 2026", "q0": "How much does a screening cost?", "a0": "€5 per student. That includes the cinema, the technical side and the discussion with the director.", "q1": "How long does it take?", "a1": "The film runs 73 minutes. With the discussion, allow about two hours in the morning.", "q2": "What age is the film suitable for?", "a2": "From 12 up. There is no vulgar language and there are no explicit scenes.", "q3": "Can I watch the film first?", "a3": "Yes. We will send it to you and to your school psychologist, so you can judge whether it suits your students.", "q4": "Can it be part of the school day?", "a4": "Yes, as an educational event during school hours. The decision is up to the school.", "q5": "Which dates work best?", "a5": "March to May. During final exams it is hard to find a programme for years 1 to 3, and this fills a whole morning. June works well too.", "q6": "Do we have to go to a cinema?", "a6": "We prefer a cinema near you. If that is hard to organise, write to us and we will see whether we can bring the film to your school.", "q7": "What do we tell the parents?", "a7": "We will send you a ready letter for parents. You only need to pass it on.", "pr1": "What they wrote", "pr2": "about the film", "pr3": "Quotes are translated from Slovak. The film was also covered by", "and": "and", "in1": "An independent film", "in2": "backed by people", "in3": "We shot it without a grant. A crowdfunding campaign on Donio helped us finish it, and the film is now entered in the Slovak national film awards, Slnko v sieti.", "in4": "See the Donio campaign", "ix1": "raised on Donio", "ix2": "people backed the film", "ix3": "shooting days in summer 2025", "fq1": "What schools", "fq2": "ask us"};</script>
   <script src="../vendor/gsap.min.js"></script>
   <script src="../vendor/ScrollTrigger.min.js"></script>
   <script src="../vendor/lenis.min.js"></script>
